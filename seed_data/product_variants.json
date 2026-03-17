@@ -1,0 +1,202 @@
+{
+  "product_variants": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "sku": "IPHONE15PM256-BLK",
+      "attributes": {"color": "Black Titanium", "storage": "256GB"},
+      "price": 149900.00,
+      "sale_price": 149900.00,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "product_id": 1,
+      "sku": "IPHONE15PM512-BLK",
+      "attributes": {"color": "Black Titanium", "storage": "512GB"},
+      "price": 169900.00,
+      "sale_price": 159900.00,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "product_id": 1,
+      "sku": "IPHONE15PM1TB-WHT",
+      "attributes": {"color": "White Titanium", "storage": "1TB"},
+      "price": 199900.00,
+      "sale_price": 189900.00,
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "product_id": 2,
+      "sku": "SGALS24U256-BLK",
+      "attributes": {"color": "Titanium Black", "storage": "256GB"},
+      "price": 119999.00,
+      "sale_price": 119999.00,
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "product_id": 2,
+      "sku": "SGALS24U512-GRY",
+      "attributes": {"color": "Titanium Gray", "storage": "512GB"},
+      "price": 139999.00,
+      "sale_price": 129999.00,
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "product_id": 2,
+      "sku": "SGALS24U1TB-VLT",
+      "attributes": {"color": "Titanium Violet", "storage": "1TB"},
+      "price": 159999.00,
+      "sale_price": 149999.00,
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "product_id": 3,
+      "sku": "MBP16M3MAX36-SB",
+      "attributes": {"color": "Space Black", "memory": "36GB", "storage": "1TB"},
+      "price": 329900.00,
+      "sale_price": 329900.00,
+      "is_active": true
+    },
+    {
+      "id": 8,
+      "product_id": 3,
+      "sku": "MBP16M3MAX64-SL",
+      "attributes": {"color": "Silver", "memory": "64GB", "storage": "1TB"},
+      "price": 419900.00,
+      "sale_price": 399900.00,
+      "is_active": true
+    },
+    {
+      "id": 9,
+      "product_id": 5,
+      "sku": "LEVISFSHIRT01-WHT-S",
+      "attributes": {"color": "White", "size": "S"},
+      "price": 1749.00,
+      "sale_price": 1749.00,
+      "is_active": true
+    },
+    {
+      "id": 10,
+      "product_id": 5,
+      "sku": "LEVISFSHIRT01-WHT-M",
+      "attributes": {"color": "White", "size": "M"},
+      "price": 1749.00,
+      "sale_price": 1749.00,
+      "is_active": true
+    },
+    {
+      "id": 11,
+      "product_id": 5,
+      "sku": "LEVISFSHIRT01-WHT-L",
+      "attributes": {"color": "White", "size": "L"},
+      "price": 1749.00,
+      "sale_price": 1749.00,
+      "is_active": true
+    },
+    {
+      "id": 12,
+      "product_id": 5,
+      "sku": "LEVISFSHIRT01-BLU-M",
+      "attributes": {"color": "Light Blue", "size": "M"},
+      "price": 1749.00,
+      "sale_price": 1749.00,
+      "is_active": true
+    },
+    {
+      "id": 13,
+      "product_id": 7,
+      "sku": "NIKEAM270-BLK-9",
+      "attributes": {"color": "Black/White", "size": "9"},
+      "price": 8995.00,
+      "sale_price": 8995.00,
+      "is_active": true
+    },
+    {
+      "id": 14,
+      "product_id": 7,
+      "sku": "NIKEAM270-WHT-10",
+      "attributes": {"color": "White/Red", "size": "10"},
+      "price": 8995.00,
+      "sale_price": 8995.00,
+      "is_active": true
+    },
+    {
+      "id": 15,
+      "product_id": 8,
+      "sku": "ADIDASUB23-BLK-9",
+      "attributes": {"color": "Core Black", "size": "9"},
+      "price": 14999.00,
+      "sale_price": 14999.00,
+      "is_active": true
+    },
+    {
+      "id": 16,
+      "product_id": 8,
+      "sku": "ADIDASUB23-WHT-10",
+      "attributes": {"color": "Cloud White", "size": "10"},
+      "price": 14999.00,
+      "sale_price": 14999.00,
+      "is_active": true
+    },
+    {
+      "id": 17,
+      "product_id": 9,
+      "sku": "SOFA3SEATVEL-BLU",
+      "attributes": {"color": "Royal Blue", "material": "Velvet"},
+      "price": 34999.00,
+      "sale_price": 34999.00,
+      "is_active": true
+    },
+    {
+      "id": 18,
+      "product_id": 9,
+      "sku": "SOFA3SEATVEL-GRN",
+      "attributes": {"color": "Emerald Green", "material": "Velvet"},
+      "price": 34999.00,
+      "sale_price": 34999.00,
+      "is_active": true
+    },
+    {
+      "id": 19,
+      "product_id": 14,
+      "sku": "ONEPLUS12-256-BLK",
+      "attributes": {"color": "Silk Black", "storage": "256GB"},
+      "price": 59999.00,
+      "sale_price": 59999.00,
+      "is_active": true
+    },
+    {
+      "id": 20,
+      "product_id": 14,
+      "sku": "ONEPLUS12-512-EMD",
+      "attributes": {"color": "Flowy Emerald", "storage": "512GB"},
+      "price": 69999.00,
+      "sale_price": 64999.00,
+      "is_active": true
+    },
+    {
+      "id": 21,
+      "product_id": 15,
+      "sku": "SONYWH1000XM5-BLK",
+      "attributes": {"color": "Black"},
+      "price": 24990.00,
+      "sale_price": 24990.00,
+      "is_active": true
+    },
+    {
+      "id": 22,
+      "product_id": 15,
+      "sku": "SONYWH1000XM5-SIL",
+      "attributes": {"color": "Silver"},
+      "price": 24990.00,
+      "sale_price": 24990.00,
+      "is_active": true
+    }
+  ]
+}

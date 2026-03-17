@@ -1,0 +1,164 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "parent_id": null,
+      "name": "Electronics",
+      "slug": "electronics",
+      "description": "Latest electronics and gadgets",
+      "image_url": "/images/categories/electronics.jpg",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "parent_id": 1,
+      "name": "Smartphones",
+      "slug": "smartphones",
+      "description": "Latest smartphones and mobile phones",
+      "image_url": "/images/categories/smartphones.jpg",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "id": 3,
+      "parent_id": 1,
+      "name": "Laptops",
+      "slug": "laptops",
+      "description": "Professional and gaming laptops",
+      "image_url": "/images/categories/laptops.jpg",
+      "is_active": true,
+      "sort_order": 2
+    },
+    {
+      "id": 4,
+      "parent_id": 1,
+      "name": "Accessories",
+      "slug": "electronics-accessories",
+      "description": "Electronic accessories and peripherals",
+      "image_url": "/images/categories/electronics-accessories.jpg",
+      "is_active": true,
+      "sort_order": 3
+    },
+    {
+      "id": 5,
+      "parent_id": null,
+      "name": "Fashion",
+      "slug": "fashion",
+      "description": "Trendy fashion apparel and accessories",
+      "image_url": "/images/categories/fashion.jpg",
+      "is_active": true,
+      "sort_order": 2
+    },
+    {
+      "id": 6,
+      "parent_id": 5,
+      "name": "Men's Clothing",
+      "slug": "mens-clothing",
+      "description": "Men's shirts, pants, and more",
+      "image_url": "/images/categories/mens-clothing.jpg",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "id": 7,
+      "parent_id": 5,
+      "name": "Women's Clothing",
+      "slug": "womens-clothing",
+      "description": "Women's dresses, tops, and more",
+      "image_url": "/images/categories/womens-clothing.jpg",
+      "is_active": true,
+      "sort_order": 2
+    },
+    {
+      "id": 8,
+      "parent_id": 5,
+      "name": "Footwear",
+      "slug": "footwear",
+      "description": "Shoes, sneakers, and sandals",
+      "image_url": "/images/categories/footwear.jpg",
+      "is_active": true,
+      "sort_order": 3
+    },
+    {
+      "id": 9,
+      "parent_id": null,
+      "name": "Home & Living",
+      "slug": "home-living",
+      "description": "Furniture and home decor",
+      "image_url": "/images/categories/home-living.jpg",
+      "is_active": true,
+      "sort_order": 3
+    },
+    {
+      "id": 10,
+      "parent_id": 9,
+      "name": "Furniture",
+      "slug": "furniture",
+      "description": "Modern and classic furniture",
+      "image_url": "/images/categories/furniture.jpg",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "id": 11,
+      "parent_id": 9,
+      "name": "Home Decor",
+      "slug": "home-decor",
+      "description": "Wall art, vases, and decorations",
+      "image_url": "/images/categories/home-decor.jpg",
+      "is_active": true,
+      "sort_order": 2
+    },
+    {
+      "id": 12,
+      "parent_id": null,
+      "name": "Sports & Outdoors",
+      "slug": "sports-outdoors",
+      "description": "Sports equipment and outdoor gear",
+      "image_url": "/images/categories/sports-outdoors.jpg",
+      "is_active": true,
+      "sort_order": 4
+    },
+    {
+      "id": 13,
+      "parent_id": null,
+      "name": "Beauty & Personal Care",
+      "slug": "beauty-personal-care",
+      "description": "Beauty products and personal care items",
+      "image_url": "/images/categories/beauty.jpg",
+      "is_active": true,
+      "sort_order": 5
+    },
+    {
+      "id": 14,
+      "parent_id": null,
+      "name": "Books",
+      "slug": "books",
+      "description": "Books, eBooks, and audiobooks",
+      "image_url": "/images/categories/books.jpg",
+      "is_active": true,
+      "sort_order": 6
+    }
+  ],
+  "brands": [
+    { "id": 1, "name": "Apple", "slug": "apple", "logo_url": "/images/brands/apple.png" },
+    { "id": 2, "name": "Samsung", "slug": "samsung", "logo_url": "/images/brands/samsung.png" },
+    { "id": 3, "name": "Sony", "slug": "sony", "logo_url": "/images/brands/sony.png" },
+    { "id": 4, "name": "Nike", "slug": "nike", "logo_url": "/images/brands/nike.png" },
+    { "id": 5, "name": "Adidas", "slug": "adidas", "logo_url": "/images/brands/adidas.png" },
+    { "id": 6, "name": "Puma", "slug": "puma", "logo_url": "/images/brands/puma.png" },
+    { "id": 7, "name": "Dell", "slug": "dell", "logo_url": "/images/brands/dell.png" },
+    { "id": 8, "name": "HP", "slug": "hp", "logo_url": "/images/brands/hp.png" },
+    { "id": 9, "name": "Lenovo", "slug": "lenovo", "logo_url": "/images/brands/lenovo.png" },
+    { "id": 10, "name": "ASUS", "slug": "asus", "logo_url": "/images/brands/asus.png" },
+    { "id": 11, "name": "OnePlus", "slug": "oneplus", "logo_url": "/images/brands/oneplus.png" },
+    { "id": 12, "name": "Xiaomi", "slug": "xiaomi", "logo_url": "/images/brands/xiaomi.png" },
+    { "id": 13, "name": "Realme", "slug": "realme", "logo_url": "/images/brands/realme.png" },
+    { "id": 14, "name": "Levi's", "slug": "levis", "logo_url": "/images/brands/levis.png" },
+    { "id": 15, "name": "Raymond", "slug": "raymond", "logo_url": "/images/brands/raymond.png" },
+    { "id": 16, "name": "Godrej", "slug": "godrej", "logo_url": "/images/brands/godrej.png" },
+    { "id": 17, "name": "Usha", "slug": "usha", "logo_url": "/images/brands/usha.png" },
+    { "id": 18, "name": "Bajaj", "slug": "bajaj", "logo_url": "/images/brands/bajaj.png" }
+  ]
+}

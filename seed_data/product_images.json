@@ -1,0 +1,27 @@
+{
+  "product_images": [
+    {"id": 1, "product_id": 1, "variant_id": null, "url": "/images/products/iphone15pro/front.jpg", "alt_text": "iPhone 15 Pro Max Front", "is_primary": true, "sort_order": 1},
+    {"id": 2, "product_id": 1, "variant_id": null, "url": "/images/products/iphone15pro/back.jpg", "alt_text": "iPhone 15 Pro Max Back", "is_primary": false, "sort_order": 2},
+    {"id": 3, "product_id": 1, "variant_id": null, "url": "/images/products/iphone15pro/box.jpg", "alt_text": "iPhone 15 Pro Max Box", "is_primary": false, "sort_order": 3},
+    {"id": 4, "product_id": 2, "variant_id": null, "url": "/images/products/galaxys24/front.jpg", "alt_text": "Samsung Galaxy S24 Ultra Front", "is_primary": true, "sort_order": 1},
+    {"id": 5, "product_id": 2, "variant_id": null, "url": "/images/products/galaxys24/back.jpg", "alt_text": "Samsung Galaxy S24 Ultra Back", "is_primary": false, "sort_order": 2},
+    {"id": 6, "product_id": 3, "variant_id": null, "url": "/images/products/macbookpro16/front.jpg", "alt_text": "MacBook Pro 16-inch Front", "is_primary": true, "sort_order": 1},
+    {"id": 7, "product_id": 3, "variant_id": null, "url": "/images/products/macbookpro16/open.jpg", "alt_text": "MacBook Pro 16-inch Open", "is_primary": false, "sort_order": 2},
+    {"id": 8, "product_id": 4, "variant_id": null, "url": "/images/products/dellxps15/front.jpg", "alt_text": "Dell XPS 15 Front", "is_primary": true, "sort_order": 1},
+    {"id": 9, "product_id": 5, "variant_id": null, "url": "/images/products/levisshirt/front.jpg", "alt_text": "Men's Formal Shirt Front", "is_primary": true, "sort_order": 1},
+    {"id": 10, "product_id": 5, "variant_id": null, "url": "/images/products/levisshirt/back.jpg", "alt_text": "Men's Formal Shirt Back", "is_primary": false, "sort_order": 2},
+    {"id": 11, "product_id": 6, "variant_id": null, "url": "/images/products/kurti/front.jpg", "alt_text": "Women's Kurti Front", "is_primary": true, "sort_order": 1},
+    {"id": 12, "product_id": 7, "variant_id": null, "url": "/images/products/nikeairmax/side.jpg", "alt_text": "Nike Air Max Side", "is_primary": true, "sort_order": 1},
+    {"id": 13, "product_id": 7, "variant_id": null, "url": "/images/products/nikeairmax/top.jpg", "alt_text": "Nike Air Max Top", "is_primary": false, "sort_order": 2},
+    {"id": 14, "product_id": 8, "variant_id": null, "url": "/images/products/adidasub/side.jpg", "alt_text": "Adidas Ultraboost Side", "is_primary": true, "sort_order": 1},
+    {"id": 15, "product_id": 9, "variant_id": null, "url": "/images/products/sofa/front.jpg", "alt_text": "3-Seater Sofa Front", "is_primary": true, "sort_order": 1},
+    {"id": 16, "product_id": 9, "variant_id": null, "url": "/images/products/sofa/angle.jpg", "alt_text": "3-Seater Sofa Angle", "is_primary": false, "sort_order": 2},
+    {"id": 17, "product_id": 10, "variant_id": null, "url": "/images/products/wallart/set.jpg", "alt_text": "Wall Art Set", "is_primary": true, "sort_order": 1},
+    {"id": 18, "product_id": 11, "variant_id": null, "url": "/images/products/badracquet/front.jpg", "alt_text": "Badminton Racquet", "is_primary": true, "sort_order": 1},
+    {"id": 19, "product_id": 12, "variant_id": null, "url": "/images/products/skincare/set.jpg", "alt_text": "Skincare Set", "is_primary": true, "sort_order": 1},
+    {"id": 20, "product_id": 13, "variant_id": null, "url": "/images/products/book/cover.jpg", "alt_text": "The Psychology of Money Cover", "is_primary": true, "sort_order": 1},
+    {"id": 21, "product_id": 14, "variant_id": null, "url": "/images/products/oneplus12/front.jpg", "alt_text": "OnePlus 12 Front", "is_primary": true, "sort_order": 1},
+    {"id": 22, "product_id": 15, "variant_id": null, "url": "/images/products/sonyheadphones/front.jpg", "alt_text": "Sony Headphones Front", "is_primary": true, "sort_order": 1},
+    {"id": 23, "product_id": 15, "variant_id": null, "url": "/images/products/sonyheadphones/lifestyle.jpg", "alt_text": "Sony Headphones Lifestyle", "is_primary": false, "sort_order": 2}
+  ]
+}
