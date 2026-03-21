@@ -20,6 +20,13 @@ class CMSService:
             raise NotFoundException("Page not found")
         return schemas.PageOut.model_validate(page)
 
+    async def get_page_by_uid(self, uid: str) -> schemas.PageOut:
+        """Get page by uid"""
+        page = await self.repository.get_page_by_uid(uid)
+        if not page:
+            raise NotFoundException("Page not found")
+        return schemas.PageOut.model_validate(page)
+
     async def get_page_by_slug(self, slug: str) -> schemas.PageOut:
         page = await self.repository.get_page_by_slug(slug)
         if not page:
@@ -37,8 +44,30 @@ class CMSService:
         await self.db.commit()
         return schemas.PageOut.model_validate(page)
 
+    async def update_page_by_uid(self, uid: str, data: schemas.PageUpdate) -> schemas.PageOut:
+        """Update page by uid"""
+        page = await self.repository.get_page_by_uid(uid)
+        if not page:
+            raise NotFoundException("Page not found")
+        updated = await self.repository.update_page(page.id, data.model_dump(exclude_unset=True))
+        if not updated:
+            raise NotFoundException("Page not found")
+        await self.db.commit()
+        return schemas.PageOut.model_validate(updated)
+
     async def delete_page(self, page_id: int) -> bool:
         result = await self.repository.delete_page(page_id)
+        if not result:
+            raise NotFoundException("Page not found")
+        await self.db.commit()
+        return True
+
+    async def delete_page_by_uid(self, uid: str) -> bool:
+        """Delete page by uid"""
+        page = await self.repository.get_page_by_uid(uid)
+        if not page:
+            raise NotFoundException("Page not found")
+        result = await self.repository.delete_page(page.id)
         if not result:
             raise NotFoundException("Page not found")
         await self.db.commit()
@@ -55,6 +84,13 @@ class CMSService:
             raise NotFoundException("Banner not found")
         return schemas.BannerOut.model_validate(banner)
 
+    async def get_banner_by_uid(self, uid: str) -> schemas.BannerOut:
+        """Get banner by uid"""
+        banner = await self.repository.get_banner_by_uid(uid)
+        if not banner:
+            raise NotFoundException("Banner not found")
+        return schemas.BannerOut.model_validate(banner)
+
     async def get_active_banners(self, position: str = None) -> list[schemas.BannerOut]:
         banners = await self.repository.get_active_banners(position)
         return [schemas.BannerOut.model_validate(b) for b in banners]
@@ -66,8 +102,30 @@ class CMSService:
         await self.db.commit()
         return schemas.BannerOut.model_validate(banner)
 
+    async def update_banner_by_uid(self, uid: str, data: schemas.BannerUpdate) -> schemas.BannerOut:
+        """Update banner by uid"""
+        banner = await self.repository.get_banner_by_uid(uid)
+        if not banner:
+            raise NotFoundException("Banner not found")
+        updated = await self.repository.update_banner(banner.id, data.model_dump(exclude_unset=True))
+        if not updated:
+            raise NotFoundException("Banner not found")
+        await self.db.commit()
+        return schemas.BannerOut.model_validate(updated)
+
     async def delete_banner(self, banner_id: int) -> bool:
         result = await self.repository.delete_banner(banner_id)
+        if not result:
+            raise NotFoundException("Banner not found")
+        await self.db.commit()
+        return True
+
+    async def delete_banner_by_uid(self, uid: str) -> bool:
+        """Delete banner by uid"""
+        banner = await self.repository.get_banner_by_uid(uid)
+        if not banner:
+            raise NotFoundException("Banner not found")
+        result = await self.repository.delete_banner(banner.id)
         if not result:
             raise NotFoundException("Banner not found")
         await self.db.commit()
@@ -80,6 +138,13 @@ class CMSService:
 
     async def get_menu(self, menu_id: int) -> schemas.MenuOut:
         menu = await self.repository.get_menu_by_id(menu_id)
+        if not menu:
+            raise NotFoundException("Menu not found")
+        return schemas.MenuOut.model_validate(menu)
+
+    async def get_menu_by_uid(self, uid: str) -> schemas.MenuOut:
+        """Get menu by uid"""
+        menu = await self.repository.get_menu_by_uid(uid)
         if not menu:
             raise NotFoundException("Menu not found")
         return schemas.MenuOut.model_validate(menu)
@@ -103,6 +168,15 @@ class CMSService:
 
     async def delete_menu_item(self, item_id: int) -> bool:
         result = await self.repository.delete_menu_item(item_id)
+        await self.db.commit()
+        return result
+
+    async def delete_menu_item_by_uid(self, uid: str) -> bool:
+        """Delete menu item by uid"""
+        item = await self.repository.get_menu_item_by_uid(uid)
+        if not item:
+            raise NotFoundException("Menu item not found")
+        result = await self.repository.delete_menu_item(item.id)
         await self.db.commit()
         return result
 
@@ -135,8 +209,30 @@ class CMSService:
         await self.db.commit()
         return schemas.FAQOut.model_validate(faq)
 
+    async def update_faq_by_uid(self, uid: str, data: schemas.FAQUpdate) -> schemas.FAQOut:
+        """Update FAQ by uid"""
+        faq = await self.repository.get_faq_by_uid(uid)
+        if not faq:
+            raise NotFoundException("FAQ not found")
+        updated = await self.repository.update_faq(faq.id, data.model_dump(exclude_unset=True))
+        if not updated:
+            raise NotFoundException("FAQ not found")
+        await self.db.commit()
+        return schemas.FAQOut.model_validate(updated)
+
     async def delete_faq(self, faq_id: int) -> bool:
         result = await self.repository.delete_faq(faq_id)
+        if not result:
+            raise NotFoundException("FAQ not found")
+        await self.db.commit()
+        return True
+
+    async def delete_faq_by_uid(self, uid: str) -> bool:
+        """Delete FAQ by uid"""
+        faq = await self.repository.get_faq_by_uid(uid)
+        if not faq:
+            raise NotFoundException("FAQ not found")
+        result = await self.repository.delete_faq(faq.id)
         if not result:
             raise NotFoundException("FAQ not found")
         await self.db.commit()

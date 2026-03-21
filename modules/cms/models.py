@@ -1,7 +1,7 @@
 from sqlalchemy import String, Boolean, BigInteger, Text, ForeignKey, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 import enum
 
 
@@ -16,7 +16,7 @@ class PageType(str, enum.Enum):
     FAQ = "faq"
 
 
-class Page(Base, TimestampMixin):
+class Page(Base, UidMixin, TimestampMixin):
     __tablename__ = "pages"
 
     __table_args__ = (
@@ -35,7 +35,7 @@ class Page(Base, TimestampMixin):
     sort_order: Mapped[int] = mapped_column(BigInteger, default=0)
 
 
-class Banner(Base, TimestampMixin):
+class Banner(Base, UidMixin, TimestampMixin):
     __tablename__ = "banners"
 
     __table_args__ = (
@@ -55,7 +55,7 @@ class Banner(Base, TimestampMixin):
     ends_at: Mapped[str | None] = mapped_column(String(100))
 
 
-class Menu(Base, TimestampMixin):
+class Menu(Base, UidMixin, TimestampMixin):
     __tablename__ = "menus"
 
     __table_args__ = (
@@ -70,7 +70,7 @@ class Menu(Base, TimestampMixin):
     items: Mapped[list["MenuItem"]] = relationship("MenuItem", back_populates="menu", cascade="all, delete-orphan")
 
 
-class MenuItem(Base, TimestampMixin):
+class MenuItem(Base, UidMixin, TimestampMixin):
     __tablename__ = "menu_items"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -85,7 +85,7 @@ class MenuItem(Base, TimestampMixin):
     menu: Mapped["Menu"] = relationship("Menu", back_populates="items")
 
 
-class FAQCategory(Base, TimestampMixin):
+class FAQCategory(Base, UidMixin, TimestampMixin):
     __tablename__ = "faq_categories"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -97,7 +97,7 @@ class FAQCategory(Base, TimestampMixin):
     faqs: Mapped[list["FAQ"]] = relationship("FAQ", back_populates="category", cascade="all, delete-orphan")
 
 
-class FAQ(Base, TimestampMixin):
+class FAQ(Base, UidMixin, TimestampMixin):
     __tablename__ = "faqs"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

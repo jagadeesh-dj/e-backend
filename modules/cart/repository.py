@@ -9,6 +9,12 @@ class CartRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    async def get_by_uid(self, uid: str) -> Cart | None:
+        result = await self.db.execute(
+            select(Cart).where(Cart.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_cart_by_user(self, user_id: int) -> Cart | None:
         result = await self.db.execute(
             select(Cart).where(Cart.user_id == user_id)
@@ -92,6 +98,14 @@ class CartRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_item_by_uid(self, uid: str) -> CartItem | None:
+        result = await self.db.execute(
+            select(CartItem)
+            .options(selectinload(CartItem.customization))
+            .where(CartItem.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def update_item_quantity(self, item_id: int, quantity: int) -> CartItem | None:
         item = await self.get_item_by_id(item_id)
         if not item:
@@ -134,3 +148,9 @@ class CartRepository:
         await self.db.delete(item)
         await self.db.flush()
         return True
+
+    async def get_customization_by_uid(self, uid: str) -> CartItemCustomization | None:
+        result = await self.db.execute(
+            select(CartItemCustomization).where(CartItemCustomization.uid == uid)
+        )
+        return result.scalar_one_or_none()

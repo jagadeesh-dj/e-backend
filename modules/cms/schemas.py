@@ -20,6 +20,7 @@ class PageCreate(PageBase):
 
 
 class PageUpdate(BaseModel):
+    uid: Optional[str] = None
     title: Optional[str] = None
     slug: Optional[str] = None
     content: Optional[str] = None
@@ -33,6 +34,7 @@ class PageUpdate(BaseModel):
 
 class PageOut(PageBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:
@@ -57,6 +59,7 @@ class BannerCreate(BannerBase):
 
 
 class BannerUpdate(BaseModel):
+    uid: Optional[str] = None
     title: Optional[str] = None
     subtitle: Optional[str] = None
     image_url: Optional[str] = None
@@ -71,6 +74,7 @@ class BannerUpdate(BaseModel):
 
 class BannerOut(BannerBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:
@@ -92,6 +96,7 @@ class MenuItemCreate(MenuItemBase):
 
 class MenuItemOut(MenuItemBase):
     id: int
+    uid: str
     menu_id: int
     created_at: datetime
 
@@ -110,6 +115,7 @@ class MenuCreate(MenuBase):
 
 
 class MenuUpdate(BaseModel):
+    uid: Optional[str] = None
     name: Optional[str] = None
     location: Optional[str] = None
     is_active: Optional[bool] = None
@@ -117,6 +123,7 @@ class MenuUpdate(BaseModel):
 
 class MenuOut(MenuBase):
     id: int
+    uid: str
     items: list[MenuItemOut] = []
     created_at: datetime
 
@@ -136,6 +143,7 @@ class FAQCategoryCreate(FAQCategoryBase):
 
 
 class FAQCategoryUpdate(BaseModel):
+    uid: Optional[str] = None
     name: Optional[str] = None
     slug: Optional[str] = None
     sort_order: Optional[int] = None
@@ -144,6 +152,7 @@ class FAQCategoryUpdate(BaseModel):
 
 class FAQCategoryOut(FAQCategoryBase):
     id: int
+    uid: str
 
     class Config:
         from_attributes = True
@@ -162,6 +171,7 @@ class FAQCreate(FAQBase):
 
 
 class FAQUpdate(BaseModel):
+    uid: Optional[str] = None
     category_id: Optional[int] = None
     question: Optional[str] = None
     answer: Optional[str] = None
@@ -171,6 +181,7 @@ class FAQUpdate(BaseModel):
 
 class FAQOut(FAQBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:

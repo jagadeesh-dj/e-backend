@@ -13,9 +13,9 @@ class ReturnService:
 
     async def create_return_request(self, user_id: int, data: schemas.ReturnRequestCreate) -> schemas.ReturnRequestOut:
         return_number = f"RET-{uuid.uuid4().hex[:8].upper()}"
-        
+
         total_refund = sum(item.total_amount for item in data.items)
-        
+
         return_data = {
             "return_number": return_number,
             "order_id": data.order_id,
@@ -27,19 +27,26 @@ class ReturnService:
             "pickup_time_slot": data.pickup_time_slot,
             "refund_amount": total_refund,
         }
-        
+
         return_request = await self.repository.create(return_data)
-        
+
         for item in data.items:
             item_data = item.model_dump()
             item_data["return_request_id"] = return_request.id
             await self.repository.create_item(item_data)
-        
+
         await self.db.commit()
         return await self.get_return_request(return_request.id)
 
     async def get_return_request(self, return_id: int) -> schemas.ReturnRequestOut:
         return_request = await self.repository.get_by_id(return_id)
+        if not return_request:
+            raise NotFoundException("Return request not found")
+        return schemas.ReturnRequestOut.model_validate(return_request)
+
+    async def get_return_by_uid(self, uid: str) -> schemas.ReturnRequestOut:
+        """Get return request by uid"""
+        return_request = await self.repository.get_by_uid(uid)
         if not return_request:
             raise NotFoundException("Return request not found")
         return schemas.ReturnRequestOut.model_validate(return_request)
@@ -66,13 +73,30 @@ class ReturnService:
         update_data = {"status": status}
         if admin_notes:
             update_data["admin_notes"] = admin_notes
-        
+
         return_request = await self.repository.update(return_id, update_data)
         if not return_request:
             raise NotFoundException("Return request not found")
-        
+
         await self.db.commit()
         return schemas.ReturnRequestOut.model_validate(return_request)
+
+    async def update_return_status_by_uid(self, uid: str, status: str, admin_notes: str = None) -> schemas.ReturnRequestOut:
+        """Update return request status by uid"""
+        return_request = await self.repository.get_by_uid(uid)
+        if not return_request:
+            raise NotFoundException("Return request not found")
+        
+        update_data = {"status": status}
+        if admin_notes:
+            update_data["admin_notes"] = admin_notes
+
+        updated = await self.repository.update(return_request.id, update_data)
+        if not updated:
+            raise NotFoundException("Return request not found")
+
+        await self.db.commit()
+        return schemas.ReturnRequestOut.model_validate(updated)
 
     async def schedule_pickup(self, return_id: int, pickup_date: str, pickup_time_slot: str) -> schemas.ReturnRequestOut:
         return_request = await self.repository.update(

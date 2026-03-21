@@ -35,6 +35,15 @@ async def get_coupon(
     return await CouponService(db).get_coupon(coupon_id)
 
 
+@router.get("/uid/{uid}", response_model=CouponOut)
+async def get_coupon_by_uid(
+    uid: str,
+    current_user=Depends(get_current_admin),
+    db: AsyncSession = Depends(get_db)
+):
+    return await CouponService(db).get_by_uid(uid)
+
+
 @router.post("/validate")
 async def validate_coupon(
     payload: ApplyCouponRequest,

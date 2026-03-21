@@ -14,6 +14,12 @@ class PaymentRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_by_uid(self, uid: str) -> Payment | None:
+        result = await self.db.execute(
+            select(Payment).where(Payment.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_by_order_id(self, order_id: int) -> Payment | None:
         result = await self.db.execute(
             select(Payment).where(Payment.order_id == order_id)
@@ -95,3 +101,9 @@ class PaymentRepository:
                 refund.processed_at = datetime.utcnow().isoformat()
             await self.db.flush()
         return refund
+
+    async def get_refund_by_uid(self, uid: str) -> Refund | None:
+        result = await self.db.execute(
+            select(Refund).where(Refund.uid == uid)
+        )
+        return result.scalar_one_or_none()

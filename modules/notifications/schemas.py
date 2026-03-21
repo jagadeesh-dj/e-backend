@@ -16,11 +16,13 @@ class NotificationCreate(NotificationBase):
 
 
 class NotificationUpdate(BaseModel):
+    uid: Optional[str] = None
     is_read: Optional[bool] = None
 
 
 class NotificationOut(NotificationBase):
     id: int
+    uid: str
     is_read: bool
     read_at: Optional[str] = None
     is_active: bool
@@ -46,6 +48,7 @@ class NotificationPreferenceCreate(NotificationPreferenceBase):
 
 
 class NotificationPreferenceUpdate(BaseModel):
+    uid: Optional[str] = None
     email_order: Optional[bool] = None
     email_promotional: Optional[bool] = None
     email_back_in_stock: Optional[bool] = None
@@ -57,6 +60,7 @@ class NotificationPreferenceUpdate(BaseModel):
 
 class NotificationPreferenceOut(NotificationPreferenceBase):
     id: int
+    uid: str
 
     class Config:
         from_attributes = True
@@ -73,6 +77,7 @@ class SubscriberCreate(SubscriberBase):
 
 class SubscriberOut(SubscriberBase):
     id: int
+    uid: str
     is_active: bool
     subscribed_at: datetime
 

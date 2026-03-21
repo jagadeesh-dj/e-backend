@@ -7,6 +7,12 @@ class ShippingRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    async def get_zone_by_uid(self, uid: str) -> ShippingZone | None:
+        result = await self.db.execute(
+            select(ShippingZone).where(ShippingZone.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_zone_by_id(self, zone_id: int) -> ShippingZone | None:
         result = await self.db.execute(
             select(ShippingZone).where(ShippingZone.id == zone_id)
@@ -61,6 +67,12 @@ class ShippingRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_method_by_uid(self, uid: str) -> ShippingMethod | None:
+        result = await self.db.execute(
+            select(ShippingMethod).where(ShippingMethod.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_all_methods(self) -> list[ShippingMethod]:
         result = await self.db.execute(
             select(ShippingMethod).order_by(ShippingMethod.name)
@@ -100,6 +112,12 @@ class ShippingRepository:
     async def get_rate_by_id(self, rate_id: int) -> ShippingRate | None:
         result = await self.db.execute(
             select(ShippingRate).where(ShippingRate.id == rate_id)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_rate_by_uid(self, uid: str) -> ShippingRate | None:
+        result = await self.db.execute(
+            select(ShippingRate).where(ShippingRate.uid == uid)
         )
         return result.scalar_one_or_none()
 

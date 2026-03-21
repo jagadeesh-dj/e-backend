@@ -102,31 +102,98 @@ class CartService:
             cart = await self.cart_repo.get_cart_by_session(session_id)
         else:
             cart = None
-            
+
         if not cart:
             cart = await self.cart_repo.create_cart(user_id, session_id)
         return cart
+
+    async def get_by_uid(self, uid: str):
+        """Get cart by uid"""
+        cart = await self.cart_repo.get_by_uid(uid)
+        if not cart:
+            raise NotFoundException("Cart not found")
+        return await self.get_cart_summary_by_uid(uid)
+
+    async def get_cart_summary_by_uid(self, uid: str):
+        """Get cart summary by uid"""
+        cart = await self.cart_repo.get_by_uid(uid)
+        if not cart:
+            return {"cart_id": None, "items": [], "item_count": 0, "subtotal": 0.0}
+
+        items = []
+        subtotal = 0.0
+        item_count = 0
+
+        for item in cart.items:
+            unit_price = float(item.unit_price)
+            subtotal += unit_price * item.quantity
+            item_count += item.quantity
+
+            # Fetch fresh product data with relations
+            product = await self.product_repo.get_by_id_with_relations(item.product_id)
+            product_card = None
+            if product and product.is_active and not product.deleted_at:
+                product_card = await self._build_product_card(product)
+
+            items.append({
+                "id": item.id,
+                "uid": item.uid,
+                "cart_id": item.cart_id,
+                "product_id": item.product_id,
+                "product_uid": product.uid if product else None,
+                "variant_id": item.variant_id,
+                "quantity": item.quantity,
+                "unit_price": unit_price,
+                "customization": item.customization.data if item.customization else None,
+                "created_at": item.created_at,
+                "product": product_card,
+            })
+
+        return {
+            "cart_id": cart.id,
+            "items": items,
+            "item_count": item_count,
+            "subtotal": round(subtotal, 2),
+        }
 
     async def add_item(
         self,
         user_id: int | None,
         session_id: str | None,
-        product_id: int,
-        quantity: int,
+        product_id: int | None = None,
+        product_uid: str | None = None,
+        quantity: int = 1,
         variant_id: int | None = None,
+        variant_uid: str | None = None,
         customization: dict | None = None,
     ):
-        # Get product details
-        product = await self.product_repo.get_by_id(product_id)
+        # Get product details - support both product_id and product_uid
+        if product_uid:
+            product = await self.product_repo.get_by_uid(product_uid)
+            if product:
+                product_id = product.id
+        elif product_id:
+            product = await self.product_repo.get_by_id(product_id)
+        else:
+            product = None
+            
         if not product:
             raise NotFoundException("Product not found")
 
         # Create/get cart
         cart = await self.get_or_create_cart(user_id, session_id)
-        
-        variant = None
-        if variant_id is not None:
+
+        # Handle variant - support both variant_id and variant_uid
+        if variant_uid:
+            variant = await self.product_repo.get_variant_by_uid(variant_uid)
+            if variant:
+                variant_id = variant.id
+        elif variant_id is not None:
             variant = await self.product_repo.get_variant_by_id(variant_id)
+        else:
+            variant = None
+            
+        if variant_id is not None:
             if not variant or variant.product_id != product_id:
                 raise BadRequestException("Invalid variant for this product")
 
@@ -183,6 +250,7 @@ class CartService:
             
             items.append({
                 "id": item.id,
+                "uid": item.uid,
                 "cart_id": item.cart_id,
                 "product_id": item.product_id,
                 "variant_id": item.variant_id,
@@ -216,7 +284,23 @@ class CartService:
 
         await self.cart_repo.delete_item(item_id)
 
-    async def update_item_quantity(self, user_id: int | None, session_id: str | None, item_id: int, quantity: int):
+    async def remove_item_by_uid(self, user_id: int | None, session_id: str | None, item_uid: str):
+        cart = None
+        if user_id:
+            cart = await self.cart_repo.get_cart_by_user(user_id)
+        elif session_id:
+            cart = await self.cart_repo.get_cart_by_session(session_id)
+
+        if not cart:
+            raise NotFoundException("Cart not found")
+
+        item = await self.cart_repo.get_item_by_uid(item_uid)
+        if not item or item.cart_id != cart.id:
+            raise NotFoundException("Cart item not found")
+
+        await self.cart_repo.delete_item(item.id)
+
+    async def update_item_quantity(self, user_id: int | None, session_id: str | None, item_uid: str, quantity: int):
         if quantity <= 0:
             raise BadRequestException("Quantity must be greater than 0")
 
@@ -229,11 +313,11 @@ class CartService:
         if not cart:
             raise NotFoundException("Cart not found")
 
-        item = await self.cart_repo.get_item_by_id(item_id)
+        item = await self.cart_repo.get_item_by_uid(item_uid)
         if not item or item.cart_id != cart.id:
             raise NotFoundException("Cart item not found")
 
-        updated = await self.cart_repo.update_item_quantity(item_id, quantity)
+        updated = await self.cart_repo.update_item_quantity(item.id, quantity)
         if not updated:
             raise NotFoundException("Cart item not found")
 

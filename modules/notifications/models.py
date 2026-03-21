@@ -1,7 +1,7 @@
 from sqlalchemy import String, Boolean, BigInteger, ForeignKey, Index, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING
 import enum
 
@@ -22,7 +22,7 @@ class NotificationType(str, enum.Enum):
     SYSTEM = "system"
 
 
-class Notification(Base, TimestampMixin):
+class Notification(Base, UidMixin, TimestampMixin):
     __tablename__ = "notifications"
 
     __table_args__ = (
@@ -40,7 +40,7 @@ class Notification(Base, TimestampMixin):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-class NotificationPreference(Base, TimestampMixin):
+class NotificationPreference(Base, UidMixin, TimestampMixin):
     __tablename__ = "notification_preferences"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -54,7 +54,7 @@ class NotificationPreference(Base, TimestampMixin):
     sms_promotional: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
-class Subscriber(Base, TimestampMixin):
+class Subscriber(Base, UidMixin, TimestampMixin):
     __tablename__ = "subscribers"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

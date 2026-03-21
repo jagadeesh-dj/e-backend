@@ -1,14 +1,14 @@
 from sqlalchemy import String, Boolean, BigInteger, Numeric, ForeignKey, Index, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
     from modules.users.models import User
 
 
-class Cart(Base, TimestampMixin):
+class Cart(Base, UidMixin, TimestampMixin):
     __tablename__ = "carts"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
@@ -22,7 +22,7 @@ class Cart(Base, TimestampMixin):
     user: Mapped["User"] = relationship(back_populates="cart")
 
 
-class CartItem(Base, TimestampMixin):
+class CartItem(Base, UidMixin, TimestampMixin):
     __tablename__ = "cart_items"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
@@ -42,7 +42,7 @@ class CartItem(Base, TimestampMixin):
     )
 
 
-class CartItemCustomization(Base, TimestampMixin):
+class CartItemCustomization(Base, UidMixin, TimestampMixin):
     __tablename__ = "cart_item_customizations"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)

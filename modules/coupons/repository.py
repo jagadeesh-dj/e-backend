@@ -13,6 +13,12 @@ class CouponRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_by_uid(self, uid: str) -> Coupon | None:
+        result = await self.db.execute(
+            select(Coupon).where(Coupon.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_by_code(self, code: str) -> Coupon | None:
         result = await self.db.execute(
             select(Coupon).where(Coupon.code == code)
@@ -56,3 +62,9 @@ class CouponRepository:
         )
         usages = result.scalars().all()
         return len(list(usages))
+
+    async def get_usage_by_uid(self, uid: str) -> CouponUsage | None:
+        result = await self.db.execute(
+            select(CouponUsage).where(CouponUsage.uid == uid)
+        )
+        return result.scalar_one_or_none()

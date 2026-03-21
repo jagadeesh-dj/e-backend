@@ -14,6 +14,7 @@ class RecentlyViewedCreate(RecentlyViewedBase):
 
 class RecentlyViewedOut(RecentlyViewedBase):
     id: int
+    uid: str
     user_id: Optional[int] = None
     session_id: Optional[str] = None
     viewed_at: datetime
@@ -32,6 +33,7 @@ class CompareItemCreate(CompareItemBase):
 
 class CompareItemOut(CompareItemBase):
     id: int
+    uid: str
     compare_list_id: int
 
     class Config:
@@ -49,6 +51,7 @@ class CompareListCreate(CompareListBase):
 
 class CompareListOut(CompareListBase):
     id: int
+    uid: str
     items: list[CompareItemOut] = []
     created_at: datetime
 
@@ -66,12 +69,14 @@ class ProductQuestionCreate(ProductQuestionBase):
 
 
 class ProductQuestionUpdate(BaseModel):
+    uid: Optional[str] = None
     answer: Optional[str] = None
     is_approved: Optional[bool] = None
 
 
 class ProductQuestionOut(ProductQuestionBase):
     id: int
+    uid: str
     user_id: int
     answer: Optional[str] = None
     answered_by: Optional[int] = None
@@ -95,6 +100,7 @@ class ProductNotifyCreate(ProductNotifyBase):
 
 class ProductNotifyOut(ProductNotifyBase):
     id: int
+    uid: str
     is_notified: bool
     notified_at: Optional[str] = None
     created_at: datetime

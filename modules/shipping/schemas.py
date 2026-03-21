@@ -17,6 +17,7 @@ class ShippingZoneCreate(ShippingZoneBase):
 
 
 class ShippingZoneUpdate(BaseModel):
+    uid: Optional[str] = None
     name: Optional[str] = None
     countries: Optional[list] = None
     states: Optional[list] = None
@@ -27,6 +28,7 @@ class ShippingZoneUpdate(BaseModel):
 
 class ShippingZoneOut(ShippingZoneBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:
@@ -49,6 +51,7 @@ class ShippingMethodCreate(ShippingMethodBase):
 
 
 class ShippingMethodUpdate(BaseModel):
+    uid: Optional[str] = None
     name: Optional[str] = None
     carrier: Optional[str] = None
     description: Optional[str] = None
@@ -61,6 +64,7 @@ class ShippingMethodUpdate(BaseModel):
 
 class ShippingMethodOut(ShippingMethodBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:
@@ -83,6 +87,7 @@ class ShippingRateCreate(ShippingRateBase):
 
 
 class ShippingRateUpdate(BaseModel):
+    uid: Optional[str] = None
     zone_id: Optional[int] = None
     method_id: Optional[int] = None
     min_weight: Optional[float] = None
@@ -95,6 +100,7 @@ class ShippingRateUpdate(BaseModel):
 
 class ShippingRateOut(ShippingRateBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:

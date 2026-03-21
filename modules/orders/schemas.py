@@ -1,118 +1,89 @@
-from pydantic import BaseModel
-from datetime import datetime
-from typing import Optional
+from __future__ import annotations
+from pydantic import BaseModel, field_validator
+from typing import Optional, List
+from modules.orders.models import OrderStatus, PaymentStatus
 
-
-class ProductImageOut(BaseModel):
-    url: str
-    alt_text: Optional[str] = None
-    is_primary: Optional[bool] = False
-    sort_order: Optional[int] = 0
-
-    class Config:
-        from_attributes = True
-
-
-class ProductCardOut(BaseModel):
-    id: int
-    name: str
-    images: list[ProductImageOut] = []
-
-    class Config:
-        from_attributes = True
-
-
-class OrderItemBase(BaseModel):
+class OrderItemCreate(BaseModel):
     product_id: int
     variant_id: Optional[int] = None
-    product_name: str
-    product: Optional[ProductCardOut] = None
-    variant_attrs: Optional[dict] = None
     quantity: int
-    unit_price: float
-    tax_rate: Optional[float] = 0
-    total_price: float
-    customization_data: Optional[dict] = None
-
-
-class OrderItemCreate(OrderItemBase):
-    pass
-
-
-class OrderItemOut(OrderItemBase):
-    id: int
-    order_id: int
-
-    class Config:
-        from_attributes = True
-
-
-class OrderTrackingBase(BaseModel):
-    status: str
-    description: Optional[str] = None
-    location: Optional[str] = None
-
-
-class OrderTrackingCreate(OrderTrackingBase):
-    pass
-
-
-class OrderTrackingOut(OrderTrackingBase):
-    id: int
-    order_id: int
-    created_at: datetime
-
-    class Config:
-        from_attributes = True
-
-
-class AddressSchema(BaseModel):
-    full_name: str
-    phone: str
-    address_line1: str
-    address_line2: Optional[str] = None
-    city: str
-    state: str
-    postal_code: str
-    country: str = "IN"
-
+    is_customized: bool = False
+    customization_values: Optional[dict] = None
 
 class OrderCreate(BaseModel):
-    address_id: int
-    payment_method: str = "razorpay"
+    coupon_code: Optional[str] = None
+    shipping_name: str
+    shipping_phone: str
+    shipping_address_line1: str
+    shipping_address_line2: Optional[str] = None
+    shipping_city: str
+    shipping_state: str
+    shipping_pincode: str
+    shipping_country: str = "India"
+    is_gift: bool = False
+    gift_message: Optional[str] = None
+    delivery_date: Optional[str] = None
+    delivery_time_slot: Optional[str] = None
+    notes: Optional[str] = None
+    items: List[OrderItemCreate]
 
+class OrderStatusUpdate(BaseModel):
+    status: OrderStatus
+    message: Optional[str] = None
 
-class OrderBase(BaseModel):
+class OrderItemOut(BaseModel):
+    id: int
+    uid: str
+    product_id: int
+    variant_id: Optional[int]
+    product_name: str
+    product_sku: Optional[str]
+    variant_name: Optional[str]
+    image_url: Optional[str]
+    quantity: int
+    unit_price: float
+    sale_price: Optional[float]
+    total_price: float
+    is_customized: bool
+    model_config = {"from_attributes": True}
+
+class OrderTrackingOut(BaseModel):
+    id: int
+    status: OrderStatus
+    message: Optional[str]
+    created_at: str
+    model_config = {"from_attributes": True}
+
+class OrderOut(BaseModel):
+    id: int
+    uid: str
     order_number: str
-    user_id: int
-    status: str
-    payment_status: str
-    shipping_address: dict
+    status: OrderStatus
+    payment_status: PaymentStatus
     subtotal: float
     discount_amount: float
     shipping_charge: float
     tax_amount: float
     total_amount: float
-    currency: str = "INR"
-
-
-class OrderOut(OrderBase):
-    id: int
-    items: list[OrderItemOut] = []
-    tracking: list[OrderTrackingOut] = []
-    created_at: datetime
-    updated_at: datetime
-
-    class Config:
-        from_attributes = True
-
+    currency: str
+    shipping_name: str
+    shipping_phone: str
+    shipping_address_line1: str
+    shipping_city: str
+    shipping_state: str
+    shipping_pincode: str
+    is_gift: bool
+    gift_message: Optional[str]
+    delivery_date: Optional[str]
+    items: List[OrderItemOut] = []
+    tracking: List[OrderTrackingOut] = []
+    model_config = {"from_attributes": True}
 
 class OrderListOut(BaseModel):
-    items: list[OrderOut]
+    items: List[OrderOut]
     total: int
     page: int
     page_size: int
-
-
-class CancelOrderRequest(BaseModel):
-    reason: str
+    total_pages: int
+    has_next: bool
+    has_prev: bool

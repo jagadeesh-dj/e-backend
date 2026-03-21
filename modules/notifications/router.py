@@ -40,6 +40,17 @@ async def mark_as_read(
     return success_response(data=result)
 
 
+@router.put("/uid/{uid}/read", response_model=success_response)
+async def mark_as_read_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    svc = notification_service.NotificationService(db)
+    result = await svc.mark_as_read_by_uid(uid, current_user.id)
+    return success_response(data=result)
+
+
 @router.put("/read-all", response_model=success_response)
 async def mark_all_as_read(
     db: AsyncSession = Depends(get_db),
@@ -58,6 +69,28 @@ async def delete_notification(
 ):
     svc = notification_service.NotificationService(db)
     await svc.delete_notification(notification_id, current_user.id)
+    return success_response(message="Notification deleted")
+
+
+@router.get("/uid/{uid}", response_model=success_response)
+async def get_notification_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    svc = notification_service.NotificationService(db)
+    result = await svc.get_by_uid(uid, current_user.id)
+    return success_response(data=result)
+
+
+@router.delete("/uid/{uid}", response_model=success_response)
+async def delete_notification_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    svc = notification_service.NotificationService(db)
+    await svc.delete_notification_by_uid(uid, current_user.id)
     return success_response(message="Notification deleted")
 
 

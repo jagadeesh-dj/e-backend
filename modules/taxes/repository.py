@@ -7,6 +7,12 @@ class TaxRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    async def get_zone_by_uid(self, uid: str) -> TaxZone | None:
+        result = await self.db.execute(
+            select(TaxZone).where(TaxZone.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_zone_by_id(self, zone_id: int) -> TaxZone | None:
         result = await self.db.execute(
             select(TaxZone).where(TaxZone.id == zone_id)
@@ -50,6 +56,12 @@ class TaxRepository:
     async def get_rate_by_id(self, rate_id: int) -> TaxRate | None:
         result = await self.db.execute(
             select(TaxRate).where(TaxRate.id == rate_id)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_rate_by_uid(self, uid: str) -> TaxRate | None:
+        result = await self.db.execute(
+            select(TaxRate).where(TaxRate.uid == uid)
         )
         return result.scalar_one_or_none()
 

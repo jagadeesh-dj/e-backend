@@ -14,6 +14,7 @@ from modules.coupons.models import Coupon
 from modules.reviews.models import Review
 from core.security import security_manager
 from sqlalchemy import select, func
+from db.mixins import UidMixin, generate_short_uid
 
 SEED_DATA_DIR = Path(__file__).parent.parent / "seed_data"
 
@@ -44,7 +45,6 @@ async def seed_products(session: AsyncSession, data: list):
     for item in data:
         product = Product(
             id=item["id"],
-            uid=item["uid"],
             category_id=item["category_id"],
             name=item["name"],
             slug=item["slug"],
@@ -239,7 +239,6 @@ async def seed_superadmin():
         hashed_password = security_manager.hash_password(settings.SUPERADMIN_PASSWORD)
         
         superadmin = User(
-            uid=str(uuid.uuid4()),
             email=settings.SUPERADMIN_EMAIL,
             hashed_password=hashed_password,
             first_name=settings.SUPERADMIN_FIRST_NAME,

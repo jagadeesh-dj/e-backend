@@ -9,9 +9,23 @@ from core.responses import success_response, ApiResponse
 router = APIRouter(prefix="/users", tags=["Users"])
 
 
+@router.get("/uid/{uid}", response_model=ApiResponse[UserOut])
+async def get_user_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
+):
+    user = await UserService(db).get_by_uid(uid)
+    return ApiResponse(
+        success=True,
+        data=UserOut.model_validate(user),
+        message="User retrieved successfully"
+    )
+
+
 @router.get("/me", response_model=ApiResponse[UserOut])
 async def get_current_user_profile(current_user=Depends(get_current_user)):
-    
+
     return ApiResponse(
         success=True,
         data=UserOut.model_validate(current_user),

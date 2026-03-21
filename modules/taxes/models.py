@@ -1,10 +1,10 @@
 from sqlalchemy import String, Boolean, BigInteger, Numeric, ForeignKey, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 
 
-class TaxZone(Base, TimestampMixin):
+class TaxZone(Base, UidMixin, TimestampMixin):
     __tablename__ = "tax_zones"
 
     __table_args__ = (
@@ -21,7 +21,7 @@ class TaxZone(Base, TimestampMixin):
     rates: Mapped[list["TaxRate"]] = relationship("TaxRate", back_populates="zone", cascade="all, delete-orphan")
 
 
-class TaxRate(Base, TimestampMixin):
+class TaxRate(Base, UidMixin, TimestampMixin):
     __tablename__ = "tax_rates"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

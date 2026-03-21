@@ -8,6 +8,12 @@ class WishlistRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    async def get_by_uid(self, uid: str) -> Wishlist | None:
+        result = await self.db.execute(
+            select(Wishlist).where(Wishlist.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_wishlist_by_user(self, user_id: int) -> Wishlist | None:
         result = await self.db.execute(
             select(Wishlist).where(Wishlist.user_id == user_id)
@@ -61,3 +67,9 @@ class WishlistRepository:
 
         result = await self.db.execute(stmt)
         return result.scalars().first()
+
+    async def get_item_by_uid(self, uid: str) -> WishlistItem | None:
+        result = await self.db.execute(
+            select(WishlistItem).where(WishlistItem.uid == uid)
+        )
+        return result.scalar_one_or_none()

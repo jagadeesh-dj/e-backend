@@ -13,6 +13,12 @@ class ReturnRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_by_uid(self, uid: str) -> ReturnRequest | None:
+        result = await self.db.execute(
+            select(ReturnRequest).where(ReturnRequest.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_by_number(self, return_number: str) -> ReturnRequest | None:
         result = await self.db.execute(
             select(ReturnRequest).where(ReturnRequest.return_number == return_number)
@@ -81,3 +87,9 @@ class ReturnRepository:
         self.db.add(item)
         await self.db.flush()
         return item
+
+    async def get_item_by_uid(self, uid: str) -> ReturnItem | None:
+        result = await self.db.execute(
+            select(ReturnItem).where(ReturnItem.uid == uid)
+        )
+        return result.scalar_one_or_none()

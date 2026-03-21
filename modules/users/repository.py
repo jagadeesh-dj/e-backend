@@ -17,6 +17,10 @@ class UserRepository:
         result = await self.db.execute(select(User).where(User.id == user_id))
         return result.scalar_one_or_none()
 
+    async def get_by_uid(self, uid: str) -> User | None:
+        result = await self.db.execute(select(User).where(User.uid == uid))
+        return result.scalar_one_or_none()
+
     async def get_by_email(self, email: str) -> User | None:
         result = await self.db.execute(select(User).where(User.email == email))
         return result.scalar_one_or_none()
@@ -80,7 +84,11 @@ class AddressRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_by_id(self, address_uid: str) -> Address | None:
+    async def get_by_id(self, address_id: int) -> Address | None:
+        result = await self.db.execute(select(Address).where(Address.id == address_id))
+        return result.scalar_one_or_none()
+
+    async def get_by_uid(self, address_uid: str) -> Address | None:
         result = await self.db.execute(select(Address).where(Address.uid == address_uid.strip()))
         return result.scalar_one_or_none()
 
@@ -108,7 +116,6 @@ class AddressRepository:
         #     await self.clear_defaults(user_id, address_data.get("address_type", "shipping"))
         
         address = Address(
-                uid=str(uuid.uuid4()),
                 user_id = user_id, 
                 **address_data)
         self.db.add(address)
@@ -128,7 +135,7 @@ class AddressRepository:
         return address
 
     async def delete(self, address_uid: str) -> bool:
-        address = await self.get_by_id(address_uid)
+        address = await self.get_by_uid(address_uid)
         if address:
             address.is_active = False
             await self.db.flush()

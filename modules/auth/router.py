@@ -54,3 +54,17 @@ async def logout(payload: RefreshRequest, db: AsyncSession = Depends(get_db)):
         success=True,
         message="Logout successful"
     )
+
+
+@router.get("/token/uid/{uid}", response_model=ApiResponse)
+async def get_token_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    """Get refresh token info by uid"""
+    result = await AuthService(db).get_token_by_uid(uid)
+    return ApiResponse(
+        success=True,
+        data=result,
+        message="Token retrieved successfully"
+    )

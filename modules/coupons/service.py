@@ -14,9 +14,16 @@ class CouponService:
         existing = await self.repo.get_by_code(payload.code)
         if existing:
             raise BadRequestException("Coupon code already exists")
-        
+
         coupon_data = payload.model_dump()
         coupon = await self.repo.create(coupon_data)
+        return coupon
+
+    async def get_by_uid(self, uid: str):
+        """Get coupon by uid"""
+        coupon = await self.repo.get_by_uid(uid)
+        if not coupon:
+            raise NotFoundException("Coupon not found")
         return coupon
 
     async def get_coupon(self, coupon_id: int):
@@ -27,6 +34,40 @@ class CouponService:
 
     async def get_all_coupons(self):
         return await self.repo.get_all()
+
+    async def update_coupon(self, coupon_id: int, payload: CouponCreate):
+        """Update coupon by id"""
+        coupon = await self.repo.get_by_id(coupon_id)
+        if not coupon:
+            raise NotFoundException("Coupon not found")
+        
+        update_data = payload.model_dump(exclude_unset=True)
+        return await self.repo.update(coupon_id, update_data)
+
+    async def update_coupon_by_uid(self, uid: str, payload: CouponCreate):
+        """Update coupon by uid"""
+        coupon = await self.repo.get_by_uid(uid)
+        if not coupon:
+            raise NotFoundException("Coupon not found")
+        
+        update_data = payload.model_dump(exclude_unset=True)
+        return await self.repo.update(coupon.id, update_data)
+
+    async def delete_coupon(self, coupon_id: int):
+        """Delete coupon by id"""
+        coupon = await self.repo.get_by_id(coupon_id)
+        if not coupon:
+            raise NotFoundException("Coupon not found")
+        await self.repo.delete(coupon_id)
+        return {"message": "Coupon deleted successfully"}
+
+    async def delete_coupon_by_uid(self, uid: str):
+        """Delete coupon by uid"""
+        coupon = await self.repo.get_by_uid(uid)
+        if not coupon:
+            raise NotFoundException("Coupon not found")
+        await self.repo.delete(coupon.id)
+        return {"message": "Coupon deleted successfully"}
 
     async def validate_coupon(self, code: str, user_id: int, order_amount: float):
         coupon = await self.repo.get_by_code(code.upper())

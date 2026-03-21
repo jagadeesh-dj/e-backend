@@ -1,87 +1,56 @@
+from __future__ import annotations
+from pydantic import BaseModel, field_validator
+from typing import Optional, List
+from slugify import slugify
 
-from pydantic import BaseModel, EmailStr, field_validator, ConfigDict, computed_field
-from pydantic import field_serializer
-
-from datetime import datetime, date
-from typing import Optional, Any
-import re
-import base64
-from pathlib import Path
-
-
-class CategoryBase(BaseModel):
+class CategoryCreate(BaseModel):
     name: str
-    slug: str
+    parent_id: Optional[int] = None
     description: Optional[str] = None
     image_url: Optional[str] = None
-    is_active: Optional[bool] = True
-    sort_order: Optional[int] = 0
-    parent_id: Optional[int] = None
-
-    @field_serializer("image_url")
-    def encode_avatar(self, value):
-        if value and Path(value).exists():
-            with open(value, "rb") as f:
-                encoded = base64.b64encode(f.read()).decode()
-            return f"data:image/png;base64,{encoded}"
-        return value
-
-
-class CategoryCreate(CategoryBase):
-    pass
-
+    icon_url: Optional[str] = None
+    banner_url: Optional[str] = None
+    is_active: bool = True
+    is_featured: bool = False
+    sort_order: int = 0
+    meta_title: Optional[str] = None
+    meta_desc: Optional[str] = None
 
 class CategoryUpdate(BaseModel):
     name: Optional[str] = None
-    slug: Optional[str] = None
+    parent_id: Optional[int] = None
     description: Optional[str] = None
     image_url: Optional[str] = None
+    icon_url: Optional[str] = None
+    banner_url: Optional[str] = None
     is_active: Optional[bool] = None
+    is_featured: Optional[bool] = None
     sort_order: Optional[int] = None
-    parent_id: Optional[int] = None
+    meta_title: Optional[str] = None
+    meta_desc: Optional[str] = None
 
-
-class CategoryOut(CategoryBase):
+class CategoryOut(BaseModel):
     id: int
-    created_at: Optional[datetime] = None
-
-    class Config:
-        from_attributes = True
-
-
-class CategoryTree(CategoryBase):
-    id: int
-    created_at: Optional[datetime] = None
-    children: Optional[list[Any]] = None
-
-
-class CategoryDropdown(BaseModel):
-    id: int
-    name: str
-
-    model_config = {
-        "from_attributes": True
-    }
-
-class CategoryParent(BaseModel):
-    id: int
+    uid: str
     name: str
     slug: str
-
-    model_config = {
-        "from_attributes": True
-    }
-
-class CategoryChild(BaseModel):
-    id: int
-    name: str
-    slug: str
-    parent_name: str
-    parent_slug: str
+    parent_id: Optional[int]
+    description: Optional[str]
+    image_url: Optional[str]
+    icon_url: Optional[str]
+    banner_url: Optional[str]
+    is_active: bool
+    is_featured: bool
+    sort_order: int
+    children: List["CategoryOut"] = []
 
     model_config = {"from_attributes": True}
 
-    @computed_field
-    @property
-    def full_name(self) -> str:
-        return f"{self.parent_name}/{self.name}"
+class CategoryListOut(BaseModel):
+    items: List[CategoryOut]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
+    has_next: bool
+    has_prev: bool

@@ -8,6 +8,12 @@ class NotificationRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    async def get_by_uid(self, uid: str) -> Notification | None:
+        result = await self.db.execute(
+            select(Notification).where(Notification.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def create_notification(self, data: dict) -> Notification:
         notification = Notification(**data)
         self.db.add(notification)
@@ -118,3 +124,15 @@ class NotificationRepository:
             await self.db.flush()
             return True
         return False
+
+    async def get_preference_by_uid(self, uid: str) -> NotificationPreference | None:
+        result = await self.db.execute(
+            select(NotificationPreference).where(NotificationPreference.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_subscriber_by_uid(self, uid: str) -> Subscriber | None:
+        result = await self.db.execute(
+            select(Subscriber).where(Subscriber.uid == uid)
+        )
+        return result.scalar_one_or_none()

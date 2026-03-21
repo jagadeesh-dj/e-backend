@@ -1,7 +1,7 @@
-from sqlalchemy import String, Boolean, BigInteger, Numeric, ForeignKey, Index
+from sqlalchemy import String, Boolean, BigInteger, Numeric, ForeignKey, Index, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING
 import enum
 
@@ -13,7 +13,7 @@ class ShippingMethodType(str, enum.Enum):
     PICKUP = "pickup"
 
 
-class ShippingZone(Base, TimestampMixin):
+class ShippingZone(Base, UidMixin, TimestampMixin):
     __tablename__ = "shipping_zones"
 
     __table_args__ = (
@@ -22,14 +22,14 @@ class ShippingZone(Base, TimestampMixin):
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(100))
-    countries: Mapped[list] = mapped_column(default=[])
-    states: Mapped[list] = mapped_column(default=[])
-    postal_codes: Mapped[list] = mapped_column(default=[])
+    countries: Mapped[dict | None] = mapped_column(JSON, default=list)
+    states: Mapped[dict | None] = mapped_column(JSON, default=list)
+    postal_codes: Mapped[dict | None] = mapped_column(JSON, default=list)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     sort_order: Mapped[int] = mapped_column(BigInteger, default=0)
 
 
-class ShippingMethod(Base, TimestampMixin):
+class ShippingMethod(Base, UidMixin, TimestampMixin):
     __tablename__ = "shipping_methods"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -45,7 +45,7 @@ class ShippingMethod(Base, TimestampMixin):
     rates: Mapped[list["ShippingRate"]] = relationship("ShippingRate", back_populates="method", cascade="all, delete-orphan")
 
 
-class ShippingRate(Base, TimestampMixin):
+class ShippingRate(Base, UidMixin, TimestampMixin):
     __tablename__ = "shipping_rates"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

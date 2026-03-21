@@ -59,6 +59,16 @@ async def get_return_request(
     return success_response(data=result)
 
 
+@router.get("/uid/{uid}", response_model=success_response)
+async def get_return_request_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = return_service.ReturnService(db)
+    result = await svc.get_return_request_by_uid(uid)
+    return success_response(data=result)
+
+
 @router.put("/{return_id}/status", response_model=success_response)
 async def update_return_status(
     return_id: int,

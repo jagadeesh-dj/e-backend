@@ -21,6 +21,7 @@ class CouponCreate(CouponBase):
 
 
 class CouponUpdate(BaseModel):
+    uid: Optional[str] = None
     code: Optional[str] = None
     type: Optional[str] = None
     value: Optional[float] = None
@@ -35,6 +36,7 @@ class CouponUpdate(BaseModel):
 
 class CouponOut(CouponBase):
     id: int
+    uid: str
     usage_count: int
     created_at: datetime
 

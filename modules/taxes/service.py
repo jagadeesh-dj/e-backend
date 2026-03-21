@@ -19,6 +19,13 @@ class TaxService:
             raise NotFoundException("Tax zone not found")
         return schemas.TaxZoneOut.model_validate(zone)
 
+    async def get_zone_by_uid(self, uid: str) -> schemas.TaxZoneOut:
+        """Get tax zone by uid"""
+        zone = await self.repository.get_zone_by_uid(uid)
+        if not zone:
+            raise NotFoundException("Tax zone not found")
+        return schemas.TaxZoneOut.model_validate(zone)
+
     async def get_all_zones(self, active_only: bool = True) -> list[schemas.TaxZoneOut]:
         zones = await self.repository.get_active_zones() if active_only else await self.repository.get_all_zones()
         return [schemas.TaxZoneOut.model_validate(z) for z in zones]
@@ -29,8 +36,28 @@ class TaxService:
             raise NotFoundException("Tax zone not found")
         return schemas.TaxZoneOut.model_validate(zone)
 
+    async def update_zone_by_uid(self, uid: str, data: schemas.TaxZoneUpdate) -> schemas.TaxZoneOut:
+        """Update tax zone by uid"""
+        zone = await self.repository.get_zone_by_uid(uid)
+        if not zone:
+            raise NotFoundException("Tax zone not found")
+        updated = await self.repository.update_zone(zone.id, data.model_dump(exclude_unset=True))
+        if not updated:
+            raise NotFoundException("Tax zone not found")
+        return schemas.TaxZoneOut.model_validate(updated)
+
     async def delete_zone(self, zone_id: int) -> bool:
         result = await self.repository.delete_zone(zone_id)
+        if not result:
+            raise NotFoundException("Tax zone not found")
+        return True
+
+    async def delete_zone_by_uid(self, uid: str) -> bool:
+        """Delete tax zone by uid"""
+        zone = await self.repository.get_zone_by_uid(uid)
+        if not zone:
+            raise NotFoundException("Tax zone not found")
+        result = await self.repository.delete_zone(zone.id)
         if not result:
             raise NotFoundException("Tax zone not found")
         return True
@@ -39,12 +66,19 @@ class TaxService:
         zone = await self.repository.get_zone_by_id(data.zone_id)
         if not zone:
             raise NotFoundException("Tax zone not found")
-        
+
         rate = await self.repository.create_rate(data.model_dump())
         return schemas.TaxRateOut.model_validate(rate)
 
     async def get_rate(self, rate_id: int) -> schemas.TaxRateOut:
         rate = await self.repository.get_rate_by_id(rate_id)
+        if not rate:
+            raise NotFoundException("Tax rate not found")
+        return schemas.TaxRateOut.model_validate(rate)
+
+    async def get_rate_by_uid(self, uid: str) -> schemas.TaxRateOut:
+        """Get tax rate by uid"""
+        rate = await self.repository.get_rate_by_uid(uid)
         if not rate:
             raise NotFoundException("Tax rate not found")
         return schemas.TaxRateOut.model_validate(rate)
@@ -63,8 +97,28 @@ class TaxService:
             raise NotFoundException("Tax rate not found")
         return schemas.TaxRateOut.model_validate(rate)
 
+    async def update_rate_by_uid(self, uid: str, data: schemas.TaxRateUpdate) -> schemas.TaxRateOut:
+        """Update tax rate by uid"""
+        rate = await self.repository.get_rate_by_uid(uid)
+        if not rate:
+            raise NotFoundException("Tax rate not found")
+        updated = await self.repository.update_rate(rate.id, data.model_dump(exclude_unset=True))
+        if not updated:
+            raise NotFoundException("Tax rate not found")
+        return schemas.TaxRateOut.model_validate(updated)
+
     async def delete_rate(self, rate_id: int) -> bool:
         result = await self.repository.delete_rate(rate_id)
+        if not result:
+            raise NotFoundException("Tax rate not found")
+        return True
+
+    async def delete_rate_by_uid(self, uid: str) -> bool:
+        """Delete tax rate by uid"""
+        rate = await self.repository.get_rate_by_uid(uid)
+        if not rate:
+            raise NotFoundException("Tax rate not found")
+        result = await self.repository.delete_rate(rate.id)
         if not result:
             raise NotFoundException("Tax rate not found")
         return True

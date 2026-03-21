@@ -13,7 +13,7 @@ class EngagementService:
     async def add_recently_viewed(self, user_id: int = None, session_id: str = None, product_id: int = None) -> schemas.RecentlyViewedOut:
         if not product_id:
             raise NotFoundException("Product ID is required")
-        
+
         data = {
             "user_id": user_id,
             "session_id": session_id,
@@ -21,6 +21,13 @@ class EngagementService:
             "viewed_at": datetime.utcnow().isoformat()
         }
         result = await self.repository.add_recently_viewed(data)
+        return schemas.RecentlyViewedOut.model_validate(result)
+
+    async def get_recently_viewed_by_uid(self, uid: str) -> schemas.RecentlyViewedOut:
+        """Get recently viewed item by uid"""
+        result = await self.repository.get_recently_viewed_by_uid(uid)
+        if not result:
+            raise NotFoundException("Recently viewed item not found")
         return schemas.RecentlyViewedOut.model_validate(result)
 
     async def get_recently_viewed(self, user_id: int = None, session_id: str = None, limit: int = 20) -> list[schemas.RecentlyViewedOut]:
@@ -34,6 +41,20 @@ class EngagementService:
         compare_list = await self.repository.get_or_create_compare_list(user_id, session_id)
         item = await self.repository.add_to_compare(compare_list.id, product_id)
         await self.db.commit()
+        return schemas.CompareItemOut.model_validate(item)
+
+    async def get_compare_list_by_uid(self, uid: str) -> schemas.CompareListOut:
+        """Get compare list by uid"""
+        compare_list = await self.repository.get_compare_list_by_uid(uid)
+        if not compare_list:
+            raise NotFoundException("Compare list not found")
+        return schemas.CompareListOut.model_validate(compare_list)
+
+    async def get_compare_item_by_uid(self, uid: str) -> schemas.CompareItemOut:
+        """Get compare item by uid"""
+        item = await self.repository.get_compare_item_by_uid(uid)
+        if not item:
+            raise NotFoundException("Compare item not found")
         return schemas.CompareItemOut.model_validate(item)
 
     async def remove_from_compare(self, user_id: int = None, session_id: str = None, product_id: int = None) -> bool:
@@ -61,8 +82,26 @@ class EngagementService:
         await self.db.commit()
         return schemas.ProductQuestionOut.model_validate(result)
 
+    async def get_question_by_uid(self, uid: str) -> schemas.ProductQuestionOut:
+        """Get product question by uid"""
+        result = await self.repository.get_question_by_uid(uid)
+        if not result:
+            raise NotFoundException("Question not found")
+        return schemas.ProductQuestionOut.model_validate(result)
+
     async def answer_question(self, question_id: int, answer: str, answered_by: int) -> schemas.ProductQuestionOut:
         result = await self.repository.update_question(question_id, {"answer": answer, "answered_by": answered_by})
+        if not result:
+            raise NotFoundException("Question not found")
+        await self.db.commit()
+        return schemas.ProductQuestionOut.model_validate(result)
+
+    async def answer_question_by_uid(self, uid: str, answer: str, answered_by: int) -> schemas.ProductQuestionOut:
+        """Answer question by uid"""
+        question = await self.repository.get_question_by_uid(uid)
+        if not question:
+            raise NotFoundException("Question not found")
+        result = await self.repository.update_question(question.id, {"answer": answer, "answered_by": answered_by})
         if not result:
             raise NotFoundException("Question not found")
         await self.db.commit()
@@ -76,7 +115,7 @@ class EngagementService:
         existing = await self.repository.get_notify_by_email(product_id, email)
         if existing:
             return schemas.ProductNotifyOut.model_validate(existing)
-        
+
         data = {
             "product_id": product_id,
             "email": email,
@@ -84,4 +123,11 @@ class EngagementService:
         }
         result = await self.repository.create_notify(data)
         await self.db.commit()
+        return schemas.ProductNotifyOut.model_validate(result)
+
+    async def get_notify_by_uid(self, uid: str) -> schemas.ProductNotifyOut:
+        """Get product notification by uid"""
+        result = await self.repository.get_notify_by_uid(uid)
+        if not result:
+            raise NotFoundException("Product notification not found")
         return schemas.ProductNotifyOut.model_validate(result)

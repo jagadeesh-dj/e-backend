@@ -14,6 +14,7 @@ class ReviewCreate(ReviewBase):
 
 
 class ReviewUpdate(BaseModel):
+    uid: Optional[str] = None
     rating: Optional[int] = None
     title: Optional[str] = None
     body: Optional[str] = None
@@ -21,6 +22,7 @@ class ReviewUpdate(BaseModel):
 
 class ReviewOut(ReviewBase):
     id: int
+    uid: str
     product_id: int
     user_id: int
     is_verified: bool

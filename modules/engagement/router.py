@@ -94,6 +94,16 @@ async def get_product_questions(
     return success_response(data=result)
 
 
+@router.get("/questions/uid/{uid}", response_model=success_response)
+async def get_question_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = engagement_service.EngagementService(db)
+    result = await svc.get_question_by_uid(uid)
+    return success_response(data=result)
+
+
 @router.put("/questions/{question_id}/answer", response_model=success_response)
 async def answer_question(
     question_id: int,

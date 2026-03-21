@@ -1,10 +1,10 @@
 from sqlalchemy import String, BigInteger, ForeignKey, Index, Boolean
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 
 
-class RecentlyViewed(Base, TimestampMixin):
+class RecentlyViewed(Base, UidMixin, TimestampMixin):
     __tablename__ = "recently_viewed"
 
     __table_args__ = (
@@ -18,7 +18,7 @@ class RecentlyViewed(Base, TimestampMixin):
     viewed_at: Mapped[str] = mapped_column(String(100))
 
 
-class CompareList(Base, TimestampMixin):
+class CompareList(Base, UidMixin, TimestampMixin):
     __tablename__ = "compare_lists"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -28,7 +28,7 @@ class CompareList(Base, TimestampMixin):
     items: Mapped[list["CompareItem"]] = relationship("CompareItem", back_populates="compare_list", cascade="all, delete-orphan")
 
 
-class CompareItem(Base, TimestampMixin):
+class CompareItem(Base, UidMixin, TimestampMixin):
     __tablename__ = "compare_items"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -38,7 +38,7 @@ class CompareItem(Base, TimestampMixin):
     compare_list: Mapped["CompareList"] = relationship("CompareList", back_populates="items")
 
 
-class ProductQuestion(Base, TimestampMixin):
+class ProductQuestion(Base, UidMixin, TimestampMixin):
     __tablename__ = "product_questions"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -51,7 +51,7 @@ class ProductQuestion(Base, TimestampMixin):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-class ProductNotify(Base, TimestampMixin):
+class ProductNotify(Base, UidMixin, TimestampMixin):
     __tablename__ = "product_notifies"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

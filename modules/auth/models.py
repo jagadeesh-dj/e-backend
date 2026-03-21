@@ -1,14 +1,14 @@
 from sqlalchemy import String, Integer, DateTime, ForeignKey, Text, BigInteger
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from datetime import datetime
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from modules.users.models import User
 
-class RefreshToken(Base, TimestampMixin):
+class RefreshToken(Base, UidMixin, TimestampMixin):
     __tablename__ = "refresh_tokens"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

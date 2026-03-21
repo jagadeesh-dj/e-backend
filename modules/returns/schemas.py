@@ -20,6 +20,7 @@ class ReturnItemCreate(ReturnItemBase):
 
 class ReturnItemOut(ReturnItemBase):
     id: int
+    uid: str
     return_request_id: int
     created_at: datetime
 
@@ -41,6 +42,7 @@ class ReturnRequestCreate(ReturnRequestBase):
 
 
 class ReturnRequestUpdate(BaseModel):
+    uid: Optional[str] = None
     status: Optional[str] = None
     pickup_address: Optional[str] = None
     pickup_date: Optional[str] = None
@@ -54,6 +56,7 @@ class ReturnRequestUpdate(BaseModel):
 
 class ReturnRequestOut(BaseModel):
     id: int
+    uid: str
     return_number: str
     order_id: int
     user_id: int

@@ -84,6 +84,12 @@ class EngagementRepository:
         )
         return result.scalar_one_or_none()
 
+    async def get_question_by_uid(self, uid: str) -> ProductQuestion | None:
+        result = await self.db.execute(
+            select(ProductQuestion).where(ProductQuestion.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
     async def get_product_questions(self, product_id: int, approved_only: bool = True) -> list[ProductQuestion]:
         query = select(ProductQuestion).where(ProductQuestion.product_id == product_id)
         if approved_only:
@@ -133,3 +139,27 @@ class EngagementRepository:
             notify.is_notified = True
             await self.db.flush()
         return notify
+
+    async def get_recently_viewed_by_uid(self, uid: str) -> RecentlyViewed | None:
+        result = await self.db.execute(
+            select(RecentlyViewed).where(RecentlyViewed.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_compare_list_by_uid(self, uid: str) -> CompareList | None:
+        result = await self.db.execute(
+            select(CompareList).where(CompareList.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_compare_item_by_uid(self, uid: str) -> CompareItem | None:
+        result = await self.db.execute(
+            select(CompareItem).where(CompareItem.uid == uid)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_notify_by_uid(self, uid: str) -> ProductNotify | None:
+        result = await self.db.execute(
+            select(ProductNotify).where(ProductNotify.uid == uid)
+        )
+        return result.scalar_one_or_none()

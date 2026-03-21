@@ -22,6 +22,13 @@ class NotificationService:
         await self.db.commit()
         return schemas.NotificationOut.model_validate(result)
 
+    async def get_by_uid(self, uid: str, user_id: int) -> schemas.NotificationOut:
+        """Get notification by uid"""
+        notification = await self.repository.get_by_uid(uid)
+        if not notification or notification.user_id != user_id:
+            raise NotFoundException("Notification not found")
+        return schemas.NotificationOut.model_validate(notification)
+
     async def get_user_notifications(self, user_id: int, unread_only: bool = False, limit: int = 50) -> list[schemas.NotificationOut]:
         results = await self.repository.get_user_notifications(user_id, unread_only, limit)
         return [schemas.NotificationOut.model_validate(n) for n in results]
@@ -33,8 +40,18 @@ class NotificationService:
         notification = await self.repository.get_by_id(notification_id)
         if not notification or notification.user_id != user_id:
             raise NotFoundException("Notification not found")
-        
+
         result = await self.repository.mark_as_read(notification_id)
+        await self.db.commit()
+        return schemas.NotificationOut.model_validate(result)
+
+    async def mark_as_read_by_uid(self, uid: str, user_id: int) -> schemas.NotificationOut:
+        """Mark notification as read by uid"""
+        notification = await self.repository.get_by_uid(uid)
+        if not notification or notification.user_id != user_id:
+            raise NotFoundException("Notification not found")
+
+        result = await self.repository.mark_as_read(notification.id)
         await self.db.commit()
         return schemas.NotificationOut.model_validate(result)
 
@@ -47,8 +64,18 @@ class NotificationService:
         notification = await self.repository.get_by_id(notification_id)
         if not notification or notification.user_id != user_id:
             raise NotFoundException("Notification not found")
-        
+
         result = await self.repository.delete_notification(notification_id)
+        await self.db.commit()
+        return result
+
+    async def delete_notification_by_uid(self, uid: str, user_id: int) -> bool:
+        """Delete notification by uid"""
+        notification = await self.repository.get_by_uid(uid)
+        if not notification or notification.user_id != user_id:
+            raise NotFoundException("Notification not found")
+
+        result = await self.repository.delete_notification(notification.id)
         await self.db.commit()
         return result
 
@@ -59,6 +86,13 @@ class NotificationService:
             await self.db.commit()
         return schemas.NotificationPreferenceOut.model_validate(pref)
 
+    async def get_preference_by_uid(self, uid: str) -> schemas.NotificationPreferenceOut:
+        """Get notification preference by uid"""
+        pref = await self.repository.get_preference_by_uid(uid)
+        if not pref:
+            raise NotFoundException("Notification preference not found")
+        return schemas.NotificationPreferenceOut.model_validate(pref)
+
     async def update_preferences(self, user_id: int, data: dict) -> schemas.NotificationPreferenceOut:
         pref = await self.repository.get_preference(user_id)
         if not pref:
@@ -66,7 +100,7 @@ class NotificationService:
             pref = await self.repository.create_preference(data)
         else:
             pref = await self.repository.update_preference(user_id, data)
-        
+
         await self.db.commit()
         return schemas.NotificationPreferenceOut.model_validate(pref)
 
@@ -79,3 +113,10 @@ class NotificationService:
         result = await self.repository.unsubscribe(email)
         await self.db.commit()
         return result
+
+    async def get_subscriber_by_uid(self, uid: str) -> schemas.SubscriberOut:
+        """Get subscriber by uid"""
+        subscriber = await self.repository.get_subscriber_by_uid(uid)
+        if not subscriber:
+            raise NotFoundException("Subscriber not found")
+        return schemas.SubscriberOut.model_validate(subscriber)

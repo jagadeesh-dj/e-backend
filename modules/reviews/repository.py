@@ -1,6 +1,7 @@
 from sqlalchemy import select, and_, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from modules.reviews.models import Review
+from modules.reviews.models import Review, ReviewImage
 
 
 class ReviewRepository:
@@ -10,6 +11,12 @@ class ReviewRepository:
     async def get_by_id(self, review_id: int) -> Review | None:
         result = await self.db.execute(
             select(Review).where(Review.id == review_id)
+        )
+        return result.scalar_one_or_none()
+
+    async def get_by_uid(self, uid: str) -> Review | None:
+        result = await self.db.execute(
+            select(Review).where(Review.uid == uid)
         )
         return result.scalar_one_or_none()
 
@@ -79,3 +86,9 @@ class ReviewRepository:
         avg_rating = float(row[0]) if row[0] else 0.0
         count = row[1] if row[1] else 0
         return avg_rating, count
+
+    async def get_image_by_uid(self, uid: str) -> ReviewImage | None:
+        result = await self.db.execute(
+            select(ReviewImage).where(ReviewImage.uid == uid)
+        )
+        return result.scalar_one_or_none()

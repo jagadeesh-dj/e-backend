@@ -7,6 +7,10 @@ class CMSRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    async def get_page_by_uid(self, uid: str) -> Page | None:
+        result = await self.db.execute(select(Page).where(Page.uid == uid))
+        return result.scalar_one_or_none()
+
     async def create_page(self, data: dict) -> Page:
         page = Page(**data)
         self.db.add(page)
@@ -55,6 +59,10 @@ class CMSRepository:
         result = await self.db.execute(select(Banner).where(Banner.id == banner_id))
         return result.scalar_one_or_none()
 
+    async def get_banner_by_uid(self, uid: str) -> Banner | None:
+        result = await self.db.execute(select(Banner).where(Banner.uid == uid))
+        return result.scalar_one_or_none()
+
     async def get_active_banners(self, position: str = None) -> list[Banner]:
         query = select(Banner).where(Banner.is_active == True)
         if position:
@@ -87,6 +95,10 @@ class CMSRepository:
 
     async def get_menu_by_id(self, menu_id: int) -> Menu | None:
         result = await self.db.execute(select(Menu).where(Menu.id == menu_id))
+        return result.scalar_one_or_none()
+
+    async def get_menu_by_uid(self, uid: str) -> Menu | None:
+        result = await self.db.execute(select(Menu).where(Menu.uid == uid))
         return result.scalar_one_or_none()
 
     async def get_menu_by_location(self, location: str) -> Menu | None:
@@ -128,6 +140,10 @@ class CMSRepository:
             return True
         return False
 
+    async def get_menu_item_by_uid(self, uid: str) -> MenuItem | None:
+        result = await self.db.execute(select(MenuItem).where(MenuItem.uid == uid))
+        return result.scalar_one_or_none()
+
     async def create_faq_category(self, data: dict) -> FAQCategory:
         category = FAQCategory(**data)
         self.db.add(category)
@@ -136,6 +152,10 @@ class CMSRepository:
 
     async def get_faq_category_by_id(self, category_id: int) -> FAQCategory | None:
         result = await self.db.execute(select(FAQCategory).where(FAQCategory.id == category_id))
+        return result.scalar_one_or_none()
+
+    async def get_faq_category_by_uid(self, uid: str) -> FAQCategory | None:
+        result = await self.db.execute(select(FAQCategory).where(FAQCategory.uid == uid))
         return result.scalar_one_or_none()
 
     async def get_all_faq_categories(self) -> list[FAQCategory]:
@@ -158,6 +178,10 @@ class CMSRepository:
 
     async def get_faq_by_id(self, faq_id: int) -> FAQ | None:
         result = await self.db.execute(select(FAQ).where(FAQ.id == faq_id))
+        return result.scalar_one_or_none()
+
+    async def get_faq_by_uid(self, uid: str) -> FAQ | None:
+        result = await self.db.execute(select(FAQ).where(FAQ.uid == uid))
         return result.scalar_one_or_none()
 
     async def get_faqs_by_category(self, category_id: int) -> list[FAQ]:

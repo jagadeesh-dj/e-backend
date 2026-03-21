@@ -37,6 +37,16 @@ async def get_page_by_slug(
     return success_response(data=result)
 
 
+@router.get("/pages/uid/{uid}", response_model=success_response)
+async def get_page_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = cms_service.CMSService(db)
+    result = await svc.get_page_by_uid(uid)
+    return success_response(data=result)
+
+
 @router.put("/pages/{page_id}", response_model=success_response)
 async def update_page(
     page_id: int,
@@ -89,6 +99,16 @@ async def update_banner(
     return success_response(data=result)
 
 
+@router.get("/banners/uid/{uid}", response_model=success_response)
+async def get_banner_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = cms_service.CMSService(db)
+    result = await svc.get_banner_by_uid(uid)
+    return success_response(data=result)
+
+
 @router.delete("/banners/{banner_id}", response_model=success_response)
 async def delete_banner(
     banner_id: int,
@@ -128,6 +148,16 @@ async def get_menu_by_location(
     return success_response(data=result)
 
 
+@router.get("/menus/uid/{uid}", response_model=success_response)
+async def get_menu_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = cms_service.CMSService(db)
+    result = await svc.get_menu_by_uid(uid)
+    return success_response(data=result)
+
+
 @router.post("/menus/{menu_id}/items", response_model=success_response)
 async def add_menu_item(
     menu_id: int,
@@ -149,6 +179,16 @@ async def delete_menu_item(
     return success_response(message="Menu item deleted")
 
 
+@router.get("/menu-items/uid/{uid}", response_model=success_response)
+async def get_menu_item_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = cms_service.CMSService(db)
+    result = await svc.get_menu_item_by_uid(uid)
+    return success_response(data=result)
+
+
 @router.post("/faqs/categories", response_model=success_response)
 async def create_faq_category(
     data: schemas.FAQCategoryCreate,
@@ -165,6 +205,16 @@ async def get_faq_categories(
 ):
     svc = cms_service.CMSService(db)
     result = await svc.get_all_faq_categories()
+    return success_response(data=result)
+
+
+@router.get("/faqs/categories/uid/{uid}", response_model=success_response)
+async def get_faq_category_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = cms_service.CMSService(db)
+    result = await svc.get_faq_category_by_uid(uid)
     return success_response(data=result)
 
 
@@ -210,3 +260,13 @@ async def delete_faq(
     svc = cms_service.CMSService(db)
     await svc.delete_faq(faq_id)
     return success_response(message="FAQ deleted")
+
+
+@router.get("/faqs/uid/{uid}", response_model=success_response)
+async def get_faq_by_uid(
+    uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = cms_service.CMSService(db)
+    result = await svc.get_faq_by_uid(uid)
+    return success_response(data=result)

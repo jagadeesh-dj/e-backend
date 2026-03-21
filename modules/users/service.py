@@ -20,7 +20,6 @@ class UserService:
         hashed_password = security_manager.hash_password(payload.password)
 
         user_data = {
-            "uid": str(uuid.uuid4()),
             "email": payload.email,
             "phone": payload.phone,
             "hashed_password": hashed_password,
@@ -31,12 +30,28 @@ class UserService:
 
         user = await self.user_repo.create(user_data)
         return user
-    
+
+    async def get_by_uid(self, uid: str) -> dict:
+        """Get user by uid"""
+        user = await self.user_repo.get_by_uid(uid)
+        if not user:
+            raise NotFoundException("User not found")
+        return user
+
     async def update_user(self, user_id: int, payload: UserUpdate) -> dict:
         user = await self.user_repo.get_by_id(user_id)
         if not user:
             raise NotFoundException("User Not Found")
         result = await self.user_repo.update(user_id=user_id, user_data=payload.model_dump(exclude_unset=True))
+        await self.db.commit()
+        return result
+
+    async def update_user_by_uid(self, uid: str, payload: UserUpdate) -> dict:
+        """Update user by uid"""
+        user = await self.user_repo.get_by_uid(uid)
+        if not user:
+            raise NotFoundException("User Not Found")
+        result = await self.user_repo.update(user_id=user.id, user_data=payload.model_dump(exclude_unset=True))
         await self.db.commit()
         return result
 

@@ -70,6 +70,13 @@ class AuthService:
             "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         }
 
+    async def get_user_by_uid(self, uid: str):
+        """Get user by uid"""
+        user = await self.user_repo.get_by_uid(uid)
+        if not user:
+            raise NotFoundException("User not found")
+        return user
+
     async def refresh_access_token(self, raw_refresh_token: str):
         token_hash = hashlib.sha256(raw_refresh_token.encode()).hexdigest()
         token = await self.token_repo.get_valid_token(token_hash)
@@ -79,7 +86,7 @@ class AuthService:
         user = await self.user_repo.get_by_id(token.user_id)
         if not user:
             raise NotFoundException("User not found")
-            
+
         new_access = self.create_access_token(user.id, user.role)
         return {"access_token": new_access, "token_type": "bearer"}
 

@@ -52,6 +52,7 @@ class UserOut(BaseModel):
         return value
 
 class UserUpdate(BaseModel):
+    uid: Optional[str] = None
     first_name: str | None = None
     last_name: str | None = None
     phone: str | None = None
@@ -80,6 +81,7 @@ class AddressCreate(AddressBase):
 
 
 class AddressUpdate(BaseModel):
+    uid: Optional[str] = None
     address_type: Optional[str] = None
     phone: Optional[str] = None
     alternate_phone: Optional[str] = None

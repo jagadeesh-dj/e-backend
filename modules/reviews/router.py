@@ -77,6 +77,27 @@ async def update_review(
     )
 
 
+@router.put("/uid/{uid}", response_model=ApiResponse[ReviewOut])
+async def update_review_by_uid(
+    uid: str,
+    review: ReviewCreate,
+    current_user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    updated_review = await ReviewService(db).update_review_by_uid(
+        user_id=current_user.id,
+        uid=uid,
+        rating=review.rating,
+        title=review.title,
+        body=review.body
+    )
+    return ApiResponse(
+        success=True,
+        message="Review updated successfully",
+        data=ReviewOut.model_validate(updated_review)
+    )
+
+
 @router.delete("/{review_id}", status_code=200, response_model=ApiResponse)
 async def delete_review(
     review_id: int,
@@ -84,6 +105,20 @@ async def delete_review(
     db: AsyncSession = Depends(get_db)
 ):
     await ReviewService(db).delete_review(current_user.id, review_id)
+    return ApiResponse(
+        success=True,
+        message="Review deleted successfully",
+        data=None
+    )
+
+
+@router.delete("/uid/{uid}", status_code=200, response_model=ApiResponse)
+async def delete_review_by_uid(
+    uid: str,
+    current_user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    await ReviewService(db).delete_review_by_uid(current_user.id, uid)
     return ApiResponse(
         success=True,
         message="Review deleted successfully",

@@ -1,7 +1,7 @@
 from sqlalchemy import String, BigInteger, Numeric, ForeignKey, Index, Enum, Boolean
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING
 import enum
 
@@ -12,9 +12,9 @@ class CouponType(str, enum.Enum):
     FREE_SHIPPING = "free_shipping"
 
 
-class Coupon(Base, TimestampMixin):
+class Coupon(Base, UidMixin, TimestampMixin):
     __tablename__ = "coupons"
-    
+
     __table_args__ = (
         Index('idx_code', 'code'),
     )
@@ -36,7 +36,7 @@ class Coupon(Base, TimestampMixin):
     usages: Mapped[list["CouponUsage"]] = relationship("CouponUsage", back_populates="coupon", cascade="all, delete-orphan")
 
 
-class CouponUsage(Base, TimestampMixin):
+class CouponUsage(Base, UidMixin, TimestampMixin):
     __tablename__ = "coupon_usages"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)

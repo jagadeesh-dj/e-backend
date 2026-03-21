@@ -38,6 +38,16 @@ async def get_zone(
     return success_response(data=result)
 
 
+@router.get("/zones/uid/{zone_uid}", response_model=success_response)
+async def get_zone_by_uid(
+    zone_uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = shipping_service.ShippingService(db)
+    result = await svc.get_zone_by_uid(zone_uid)
+    return success_response(data=result)
+
+
 @router.put("/zones/{zone_id}", response_model=success_response)
 async def update_zone(
     zone_id: int,
@@ -86,6 +96,16 @@ async def get_method(
 ):
     svc = shipping_service.ShippingService(db)
     result = await svc.get_method(method_id)
+    return success_response(data=result)
+
+
+@router.get("/methods/uid/{method_uid}", response_model=success_response)
+async def get_method_by_uid(
+    method_uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = shipping_service.ShippingService(db)
+    result = await svc.get_method_by_uid(method_uid)
     return success_response(data=result)
 
 
@@ -146,6 +166,16 @@ async def get_rate(
 ):
     svc = shipping_service.ShippingService(db)
     result = await svc.get_rate(rate_id)
+    return success_response(data=result)
+
+
+@router.get("/rates/uid/{rate_uid}", response_model=success_response)
+async def get_rate_by_uid(
+    rate_uid: str,
+    db: AsyncSession = Depends(get_db)
+):
+    svc = shipping_service.ShippingService(db)
+    result = await svc.get_rate_by_uid(rate_uid)
     return success_response(data=result)
 
 

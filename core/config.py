@@ -4,15 +4,25 @@ from typing import Literal
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=True,
+        extra="ignore",  # Ignore extra environment variables like system DEBUG
+    )
 
     # ── App ──────────────────────────────────────────────
     APP_NAME: str = "EcommerceAPI"
     APP_VERSION: str = "1.0.0"
     ENVIRONMENT: Literal["development", "staging", "production"] = "development"
-    DEBUG: bool = False
+    APP_DEBUG: bool = False
     API_PREFIX: str = "/api/v1"
     ALLOWED_ORIGINS: list[str] = ["*"]
+
+    @property
+    def DEBUG(self) -> bool:
+        """DEBUG property that uses APP_DEBUG to avoid conflict with system DEBUG env var."""
+        return self.APP_DEBUG
 
     # ── Database ─────────────────────────────────────────
     DB_HOST: str = "localhost"

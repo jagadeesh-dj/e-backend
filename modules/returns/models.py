@@ -1,7 +1,7 @@
 from sqlalchemy import String, Boolean, BigInteger, Numeric, Text, ForeignKey, Index, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING
 import enum
 
@@ -27,7 +27,7 @@ class ReturnReason(str, enum.Enum):
     OTHER = "other"
 
 
-class ReturnRequest(Base, TimestampMixin):
+class ReturnRequest(Base, UidMixin, TimestampMixin):
     __tablename__ = "return_requests"
 
     __table_args__ = (
@@ -54,7 +54,7 @@ class ReturnRequest(Base, TimestampMixin):
     items: Mapped[list["ReturnItem"]] = relationship("ReturnItem", back_populates="return_request", cascade="all, delete-orphan")
 
 
-class ReturnItem(Base, TimestampMixin):
+class ReturnItem(Base, UidMixin, TimestampMixin):
     __tablename__ = "return_items"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

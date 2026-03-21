@@ -29,6 +29,7 @@ class PaymentBase(BaseModel):
 
 class PaymentOut(PaymentBase):
     id: int
+    uid: str
     gateway_response: Optional[dict] = None
     paid_at: Optional[str] = None
     created_at: datetime
@@ -49,6 +50,7 @@ class RefundCreate(RefundBase):
 
 class RefundOut(RefundBase):
     id: int
+    uid: str
     gateway_refund_id: Optional[str] = None
     status: str
     processed_at: Optional[str] = None

@@ -16,6 +16,7 @@ class TaxZoneCreate(TaxZoneBase):
 
 
 class TaxZoneUpdate(BaseModel):
+    uid: Optional[str] = None
     name: Optional[str] = None
     country: Optional[str] = None
     state: Optional[str] = None
@@ -25,6 +26,7 @@ class TaxZoneUpdate(BaseModel):
 
 class TaxZoneOut(TaxZoneBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:
@@ -45,6 +47,7 @@ class TaxRateCreate(TaxRateBase):
 
 
 class TaxRateUpdate(BaseModel):
+    uid: Optional[str] = None
     zone_id: Optional[int] = None
     name: Optional[str] = None
     rate: Optional[float] = None
@@ -55,6 +58,7 @@ class TaxRateUpdate(BaseModel):
 
 class TaxRateOut(TaxRateBase):
     id: int
+    uid: str
     created_at: datetime
 
     class Config:

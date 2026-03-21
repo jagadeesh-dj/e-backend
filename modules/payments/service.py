@@ -327,11 +327,11 @@ class PaymentService:
         payment = await self.payment_repo.get_by_order_id(order_id)
         if not payment:
             raise NotFoundException("Payment not found")
-        
+
         order = await self.order_repo.get_by_id(order_id)
         if not order:
             raise NotFoundException("Order not found")
-            
+
         return {
             "order_id": order_id,
             "order_number": order.order_number,
@@ -345,3 +345,75 @@ class PaymentService:
             "paid_at": payment.paid_at,
             "created_at": payment.created_at,
         }
+
+    async def get_payment_by_uid(self, uid: str) -> dict:
+        """Get payment by uid"""
+        payment = await self.payment_repo.get_by_uid(uid)
+        if not payment:
+            raise NotFoundException("Payment not found")
+
+        order = await self.order_repo.get_by_id(payment.order_id)
+        if not order:
+            raise NotFoundException("Order not found")
+
+        return {
+            "order_id": payment.order_id,
+            "order_number": order.order_number,
+            "payment_id": payment.id,
+            "gateway_payment_id": payment.gateway_payment_id,
+            "gateway_order_id": payment.gateway_order_id,
+            "amount": float(payment.amount),
+            "currency": payment.currency,
+            "status": payment.status.value,
+            "gateway": payment.gateway.value,
+            "paid_at": payment.paid_at,
+            "created_at": payment.created_at,
+        }
+
+    async def initiate_refund_by_uid(self, uid: str, user_id: int, amount: float = None, reason: str = None) -> dict:
+        """Initiate refund by payment uid"""
+        payment = await self.payment_repo.get_by_uid(uid)
+        if not payment:
+            raise NotFoundException("Payment not found")
+
+        if payment.status != "success":
+            raise BadRequestException("Payment not completed")
+
+        # Get order to verify ownership
+        order = await self.order_repo.get_by_id(payment.order_id)
+        if not order or order.user_id != user_id:
+            raise BadRequestException("Payment does not belong to user")
+
+        refund_amount = amount or float(payment.amount)
+
+        # Create refund
+        refund = await self.payment_repo.create_refund(
+            payment_id=payment.id,
+            amount=refund_amount,
+            reason=reason,
+        )
+
+        # Process refund based on gateway
+        if payment.gateway == "razorpay":
+            try:
+                client = self._get_razorpay_client()
+
+                razorpay_refund = client.payment.refund(
+                    payment.gateway_payment_id,
+                    {"amount": int(refund_amount * 100)}
+                )
+
+                await self.payment_repo.update_refund_status(
+                    refund_id=refund.id,
+                    status="processed",
+                    gateway_refund_id=razorpay_refund.get("id"),
+                )
+
+                # Update payment status
+                await self.payment_repo.update_payment_status(payment.id, "refunded")
+
+            except Exception as e:
+                await self.payment_repo.update_refund_status(refund_id=refund.id, status="failed")
+                raise BadRequestException(f"Refund failed: {str(e)}")
+
+        return {"message": "Refund initiated successfully", "refund_id": refund.id}

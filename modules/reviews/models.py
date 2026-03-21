@@ -1,14 +1,14 @@
 from sqlalchemy import String, Boolean, BigInteger, Numeric, Text, ForeignKey, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from modules.users.models import User
 
 
-class Review(Base, TimestampMixin):
+class Review(Base, UidMixin, TimestampMixin):
     __tablename__ = "reviews"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
@@ -27,7 +27,7 @@ class Review(Base, TimestampMixin):
     user: Mapped["User"] = relationship(back_populates="reviews")
 
 
-class ReviewImage(Base):
+class ReviewImage(Base, UidMixin):
     __tablename__ = "review_images"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)

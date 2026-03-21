@@ -1,152 +1,92 @@
-from sqlalchemy import select
+from __future__ import annotations
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select, func, delete
+from sqlalchemy.orm import selectinload
+from typing import Optional, List
 from modules.categories.models import Category
-import uuid
-import base64
-from pathlib import Path
-
-
-UPLOAD_DIR = Path("uploads/categories")
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+from utils.pagination import PaginationParams
+from slugify import slugify
 
 class CategoryRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
     async def get_by_id(self, category_id: int) -> Category | None:
-        result = await self.db.execute(
-            select(Category).where(Category.id == category_id)
+        stmt = (
+            select(Category)
+            .options(selectinload(Category.children))
+            .where(Category.id == category_id, Category.deleted_at.is_(None))
         )
+        result = await self.db.execute(stmt)
+        return result.scalar_one_or_none()
+
+    async def get_by_uid(self, uid: str) -> Category | None:
+        stmt = select(Category).where(Category.uid == uid, Category.deleted_at.is_(None))
+        result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
 
     async def get_by_slug(self, slug: str) -> Category | None:
-        result = await self.db.execute(
-            select(Category).where(Category.slug == slug)
-        )
+        stmt = select(Category).where(Category.slug == slug, Category.deleted_at.is_(None))
+        result = await self.db.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def get_all(self) -> list[Category]:
-        result = await self.db.execute(
-            select(Category)
-            .where(Category.is_active == True)
-            .order_by(Category.sort_order, Category.name)
-        )
-        return list(result.scalars().all())
-    
-    async def get_parent(self, search=None) -> list[Category]:
-
-        query = select(Category).where(
-            Category.is_active == True,
-            Category.parent_id.is_(None)
-        )
-
-        if search:
-            query = query.where(Category.name.ilike(f"%{search}%"))
-
-        query = query.order_by(Category.sort_order, Category.name)
-
-        result = await self.db.execute(query)
-
-        return list(result.scalars().all())
-    
-    async def get_child(self, search=None) -> list[Category]:
-
-        query = select(Category).where(
-            Category.is_active == True,
-            Category.parent_id.is_not(None)
-        )
-
-        if search:
-            query = query.where(Category.name.ilike(f"%{search}%"))
-
-        query = query.order_by(Category.sort_order, Category.name)
-
-        result = await self.db.execute(query)
-
-        return list(result.scalars().all())
-        
-
-
-    async def get_tree(self, parent_id: int = None) -> list[Category]:
-        query = select(Category)
-        if parent_id:
-            query = query.where(Category.parent_id == parent_id)
+    async def get_list(self, pagination: PaginationParams, parent_id: Optional[int] = None,
+                       is_active: Optional[bool] = True) -> tuple[List[Category], int]:
+        conditions = [Category.deleted_at.is_(None)]
+        if is_active is not None:
+            conditions.append(Category.is_active == is_active)
+        if parent_id is not None:
+            conditions.append(Category.parent_id == parent_id)
         else:
-            query = query.where(Category.parent_id == None)
-        
-        query = query.order_by(Category.sort_order, Category.name)
-        result = await self.db.execute(query)
+            conditions.append(Category.parent_id.is_(None))
+
+        stmt = (
+            select(Category)
+            .options(selectinload(Category.children))
+            .where(*conditions)
+            .order_by(Category.sort_order.asc(), Category.name.asc())
+        )
+        total = (await self.db.execute(select(func.count()).select_from(stmt.subquery()))).scalar() or 0
+        stmt = stmt.offset(pagination.offset).limit(pagination.page_size)
+        result = await self.db.execute(stmt)
+        return list(result.scalars().all()), total
+
+    async def get_all_active(self) -> List[Category]:
+        stmt = (
+            select(Category)
+            .options(selectinload(Category.children))
+            .where(Category.is_active == True, Category.deleted_at.is_(None))
+            .order_by(Category.sort_order.asc())
+        )
+        result = await self.db.execute(stmt)
         return list(result.scalars().all())
 
-    async def create(self, category_data: dict) -> Category:
-
-        # 🔥 Handle image base64
-        avatar_base64 = category_data.get("image_url")
-        if avatar_base64:
-            try:
-                # Remove data:image/...;base64, prefix if exists
-                if "," in avatar_base64:
-                    avatar_base64 = avatar_base64.split(",")[1]
-
-                image_bytes = base64.b64decode(avatar_base64)
-
-                # Generate unique filename
-                filename = f"{uuid.uuid4()}.png"
-                file_path = UPLOAD_DIR / filename
-
-                # Save file
-                with open(file_path, "wb") as f:
-                    f.write(image_bytes)
-
-                # Replace base64 with file path
-                category_data["image_url"] = str(file_path)
-
-            except Exception:
-                raise ValueError("Invalid base64 image")
-            
-        category = Category(**category_data)
+    async def create(self, data: dict) -> Category:
+        data["slug"] = slugify(data["name"])
+        category = Category(**data)
         self.db.add(category)
         await self.db.flush()
         await self.db.refresh(category)
         return category
 
-    async def update(self, category_id: int, category_data: dict) -> Category | None:
-
-                # 🔥 Handle image base64
-        avatar_base64 = category_data.get("image_url")
-        if avatar_base64:
-            try:
-                # Remove data:image/...;base64, prefix if exists
-                if "," in avatar_base64:
-                    avatar_base64 = avatar_base64.split(",")[1]
-
-                image_bytes = base64.b64decode(avatar_base64)
-
-                # Generate unique filename
-                filename = f"{uuid.uuid4()}.png"
-                file_path = UPLOAD_DIR / filename
-
-                # Save file
-                with open(file_path, "wb") as f:
-                    f.write(image_bytes)
-
-                # Replace base64 with file path
-                category_data["image_url"] = str(file_path)
-
-            except Exception:
-                raise ValueError("Invalid base64 image")
-            
+    async def update(self, category_id: int, data: dict) -> Category | None:
         category = await self.get_by_id(category_id)
-        if category:
-            for key, value in category_data.items():
+        if not category:
+            return None
+        if "name" in data and data["name"]:
+            data["slug"] = slugify(data["name"])
+        for key, value in data.items():
+            if value is not None:
                 setattr(category, key, value)
-            await self.db.flush()
+        await self.db.flush()
+        await self.db.refresh(category)
         return category
 
-    async def delete(self, category_id: int) -> bool:
+    async def soft_delete(self, category_id: int) -> bool:
         category = await self.get_by_id(category_id)
-        if category:
-            await self.db.delete(category)
-            await self.db.flush()
-            return True
-        return False
+        if not category:
+            return False
+        from sqlalchemy import func
+        category.deleted_at = func.now()
+        await self.db.flush()
+        return True

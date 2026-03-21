@@ -1,7 +1,7 @@
 from sqlalchemy import String, Boolean, BigInteger, ForeignKey, Index, DateTime, Enum, Text, Date
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin, SoftDeleteMixin
+from db.mixins import TimestampMixin, SoftDeleteMixin, UidMixin
 from typing import TYPE_CHECKING
 import enum
 
@@ -29,7 +29,7 @@ class Gender(str, enum.Enum):
     FEMALE = "female"
     OTHERS = "others"
 
-class Address(Base, TimestampMixin):
+class Address(Base, UidMixin, TimestampMixin):
     __tablename__ = "addresses"
 
     __table_args__ = (
@@ -37,7 +37,6 @@ class Address(Base, TimestampMixin):
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    uid: Mapped[str] = mapped_column(String(36), unique=True, index=True)
     user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("users.id"))
     address_type: Mapped[str] = mapped_column(String(20), default="shipping")
     phone: Mapped[str] = mapped_column(String(20))
@@ -55,11 +54,10 @@ class Address(Base, TimestampMixin):
     user: Mapped["User"] = relationship("User", back_populates="addresses")
 
 
-class User(Base, TimestampMixin, SoftDeleteMixin):
+class User(Base, UidMixin, TimestampMixin, SoftDeleteMixin):
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    uid: Mapped[str] = mapped_column(String(36), unique=True, index=True)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     phone: Mapped[str | None] = mapped_column(String(20), unique=True)
     hashed_password: Mapped[str] = mapped_column(String(255))

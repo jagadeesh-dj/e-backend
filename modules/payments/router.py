@@ -42,6 +42,17 @@ async def get_payment_status(
     return success_response(data=result, message="Payment status retrieved successfully")
 
 
+@router.get("/uid/{uid}")
+async def get_payment_by_uid(
+    uid: str,
+    current_user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """Get payment by uid"""
+    result = await PaymentService(db).get_by_uid(uid)
+    return success_response(data=result, message="Payment retrieved successfully")
+
+
 @router.post("/webhook/razorpay")
 async def razorpay_webhook(request: Request, db: AsyncSession = Depends(get_db)):
     """Handle Razorpay webhook events for automatic payment updates"""

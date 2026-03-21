@@ -15,6 +15,7 @@ class ProductImageOut(BaseModel):
 
 class ProductCardOut(BaseModel):
     id: int
+    uid: str
     name: str
     slug: str
     short_desc: Optional[str] = None
@@ -35,7 +36,9 @@ class ProductCardOut(BaseModel):
 
 
 class CartItemBase(BaseModel):
-    product_id: int
+    product_uid: Optional[str] = None
+    product_id: Optional[int] = None
+    variant_uid: Optional[str] = None
     variant_id: Optional[int] = None
     quantity: int
     unit_price: Optional[float] = None
@@ -62,11 +65,13 @@ class CartItemCreate(CartItemBase):
 
 
 class CartItemUpdate(BaseModel):
+    uid: Optional[str] = None
     quantity: int
 
 
 class CartItemOut(CartItemBase):
     id: int
+    uid: str
     cart_id: int
     created_at: datetime
 
@@ -85,6 +90,7 @@ class CartCreate(CartBase):
 
 class CartOut(CartBase):
     id: int
+    uid: str
     items: list[CartItemOut] = []
     created_at: datetime
     updated_at: datetime

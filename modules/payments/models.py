@@ -1,7 +1,7 @@
 from sqlalchemy import String, BigInteger, Numeric, ForeignKey, Index, Enum, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db.base import Base
-from db.mixins import TimestampMixin
+from db.mixins import TimestampMixin, UidMixin
 from typing import TYPE_CHECKING
 import enum
 
@@ -25,9 +25,9 @@ class RefundStatus(str, enum.Enum):
     FAILED = "failed"
 
 
-class Payment(Base, TimestampMixin):
+class Payment(Base, UidMixin, TimestampMixin):
     __tablename__ = "payments"
-    
+
     __table_args__ = (
         Index('idx_order_id', 'order_id'),
         Index('idx_gateway_payment_id', 'gateway_payment_id'),
@@ -49,7 +49,7 @@ class Payment(Base, TimestampMixin):
     refunds: Mapped[list["Refund"]] = relationship("Refund", back_populates="payment", cascade="all, delete-orphan")
 
 
-class Refund(Base, TimestampMixin):
+class Refund(Base, UidMixin, TimestampMixin):
     __tablename__ = "refunds"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)

@@ -25,10 +25,28 @@ async def add_to_wishlist(
     return await WishlistService(db).add_item(current_user.id, product_id)
 
 
+@router.post("/uid/{product_uid}", status_code=status.HTTP_201_CREATED)
+async def add_to_wishlist_by_uid(
+    product_uid: str,
+    current_user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    return await WishlistService(db).add_item(current_user.id, product_uid=product_uid)
+
+
 @router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def remove_from_wishlist(
     product_id: int,
     current_user=Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    await WishlistService(db).remove_item(current_user.id, product_id)
+    await WishlistService(db).remove_item(current_user.id, product_id=product_id)
+
+
+@router.delete("/uid/{product_uid}", status_code=status.HTTP_204_NO_CONTENT)
+async def remove_from_wishlist_by_uid(
+    product_uid: str,
+    current_user=Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    await WishlistService(db).remove_item(current_user.id, product_uid=product_uid)
